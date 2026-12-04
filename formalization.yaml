@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Planar Holder Isoperimetric Problem: Non-Optimality of Circles, Fractal Extremals, and Star-Shaped Rigidity"
+  description: >-
+    Complete, self-contained Lean 4 resolution of the planar Holder
+    isoperimetric problem posed by mdr on MathOverflow (question 310957,
+    September 19, 2018), with companion AMS LaTeX exposition in
+    paper/mathoverflow_310957.tex. For a circle S_r of radius r > 0 in R^2
+    with its geodesic path metric d(x, y) = r * theta and any Holder exponent
+    alpha in (1/2, 1), we establish continuity, zero planar measure of the
+    image, L^1 integrability of the topological winding number, the
+    Parseval-Green Fourier enclosed-area identity, and r^(2*alpha) scaling;
+    solve the circular subproblem explicitly via the unique root
+    theta_*(alpha) in (0, pi) of (theta/2) cos(theta/2) = alpha sin(theta/2)
+    with strict unimodality peaking at alpha_0 = (1/2) cot(1/2); prove via
+    high-frequency epicyclic perturbations that no circle maximizes signed or
+    unsigned enclosed area for any r > 0 and alpha in (1/2, 1), disproving
+    the circle-maximizer claim; establish the integrated-shift spectral upper
+    bound, Arzela-Ascoli global maximizer attainment, exact order
+    (2*alpha - 1)^(-1) critical blow-up as alpha -> (1/2)+, and convergence
+    to pi * r^2 as alpha -> 1-; prove local unit alpha-Holder saturation and
+    nowhere local C^(0, beta), Lipschitz, or C^1 regularity of every global
+    maximizer; prove the sharp planar Bieberbach isodiametric inequality and
+    forced arbitrarily high positive winding near alpha = 1/2; and prove that
+    constant-speed optimal circles maximize enclosed area among polar
+    star-shaped curves for alpha in [pi/4, 1) with strict rigidity on
+    (pi/4, 1).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.MG", "math.CA", "math.DG"]
+  msc2020: ["49Q10", "26A16", "53A04", "28A75", "42A16", "51M16"]
+
+sources:
+  - title: "The Planar Holder Isoperimetric Problem: Non-Optimality of Circles, Fractal Extremals, and Star-Shaped Rigidity"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_310957.tex"
+    relationship: "other"
+    note: "Original unconditional disproof of the circle-maximizer claim for the planar Holder isoperimetric problem (MathOverflow question 310957, posed by mdr on September 19, 2018) across every radius r > 0 and every exponent alpha in (1/2, 1), together with dyadic winding and Parseval-Green theory, exact unimodal solution of the circular subproblem, integrated-shift spectral upper bound, Arzela-Ascoli global maximizer attainment and endpoint asymptotics, nowhere-smooth fractal regularity of maximizers, planar Bieberbach isodiametric inequality, forced high-multiplicity self-intersection near alpha = 1/2, and polar star-shaped circle optimality and rigidity on [pi/4, 1); formalized in Mathoverflow310957.lean with AMS paper paper/mathoverflow_310957.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Holder isoperimetric problem"
+    authors:
+      - "mdr"
+    type: "website"
+    location: "https://mathoverflow.net/questions/310957"
+    relationship: "background"
+    note: "Source MathOverflow question 310957 (asked by mdr on September 19, 2018; tags mg.metric-geometry, calculus-of-variations, isoperimetric-inequalities), asking what mapping f : S_r -> R^2 satisfying |f(x) - f(y)| <= d(x, y)^alpha for alpha in (1/2, 1) maximizes the winding-number enclosed area and suggesting a circle of (r, alpha)-dependent radius."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained proof in Mathoverflow310957.lean (7,811 lines,
+    4 public Mathlib imports, 18 public definitions, and 10 exported theorems)
+    disproving circle optimality in the planar Holder isoperimetric problem
+    for every r > 0 and alpha in (1/2, 1), and establishing the Parseval-Green
+    winding-area formula, exact circular maximum and strict unimodality,
+    integrated-shift spectral cap, global maximizer attainment and
+    critical/classical asymptotics, local unit Holder saturation and
+    nowhere-smooth regularity, the planar Bieberbach isodiametric inequality,
+    forced unbounded positive winding as alpha -> (1/2)+, and polar
+    star-shaped circular optimality and rigidity on [pi/4, 1).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 90 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 310957 (mdr, September 19, 2018); formalized directly over Mathlib without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the dyadic winding and Parseval-Green identity, the circular subproblem and epicyclic disproof, the integrated-shift spectral bound, Arzela-Ascoli attainment, Weierstrass critical blow-up, nowhere-smooth local perturbation, Bieberbach isodiametric proof, and polar star-shaped rigidity, wrote Mathoverflow310957.lean, and prepared paper/mathoverflow_310957.tex."
+
+fidelity:
+  divergences: >-
+    None. circleOfRadius, circlePathDist, IsHolderCurve, IsAngularLift,
+    HasWindingNumber, windingNumber, enclosedArea, and MapsOntoCircle
+    formalize directly the planar circle S_r = {x in R^2 | ||x|| = r} with
+    geodesic path distance d(x, y) = r * InnerProductGeometry.angle x y, the
+    unconstrained Holder bound ||f x - f y|| <= d(x, y)^alpha for all x, y in
+    S_r, the two-dimensional Lebesgue integral of the topological winding
+    number over R^2 (proved continuous, zero-area-image, and L^1 integrable in
+    holder_loop_well_posed_and_parseval_green), and Euclidean circular images;
+    holder_circle_never_optimal and holder_isoperimetric_circle_disproof prove
+    that no circle maximizes signed or unsigned enclosed area for any r > 0
+    and any alpha in (1/2, 1).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator across all 10 exported theorems (zero sorry, zero decide or native_decide, zero set_option or heartbeat overrides, standard axioms propext, Classical.choice, Quot.sound only), with independent checks of all definition contracts, numerical constants, bibliography, and companion AMS exposition."
+
+alignment:
+  namespace: "Mathoverflow310957"
+  statements:
+    - source: "Theorem 1.1 (paper/mathoverflow_310957.tex); dyadic winding well-posedness, Parseval-Green Fourier area formula, and r^(2*alpha) scaling"
+      lean: "Mathoverflow310957.holder_loop_well_posed_and_parseval_green"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "Continuity, zero planar measure of range, L^1 integrability of signed and unsigned winding numbers, absolute Fourier summability, Parseval-Green enclosed-area identity, translation invariance, and r^(2*alpha) scaling."
+    - source: "Theorem 1.2 (paper/mathoverflow_310957.tex); exact solution and constant-speed rigidity of the circular subproblem"
+      lean: "Mathoverflow310957.holder_circle_subproblem"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "Unique root theta_*(alpha) in (0, pi) of (theta/2) cos(theta/2) = alpha sin(theta/2), closed form of optimalCircleRadius alpha, sharp signed and unsigned circular area cap pi * R_*(alpha)^2 * r^(2*alpha) for all MapsIntoCircle curves, and iff constant-speed circle rigidity."
+    - source: "Theorem 1.3 (paper/mathoverflow_310957.tex); strict unimodality, super-unit peak, and classical limit of the optimal circular area"
+      lean: "Mathoverflow310957.optimal_circle_area_unimodal"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "Strict unimodality of pi * R_*(alpha)^2 on (1/2, 1) peaking at alpha_0 = (1/2) cot(1/2) with maximum pi / (4 sin^2(1/2)) > pi, explicit evaluation at alpha = pi/4, and limit pi as alpha -> 1-."
+    - source: "Theorem 1.4 (paper/mathoverflow_310957.tex); universal non-optimality of circles for signed and unsigned enclosed area"
+      lean: "Mathoverflow310957.holder_circle_never_optimal"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "For every r > 0 and every alpha in (1/2, 1), constructs an admissible alpha-Holder loop whose enclosed area strictly exceeds both the signed and unsigned enclosed areas of every admissible curve mapping into any circle."
+    - source: "Theorem 1.5 (paper/mathoverflow_310957.tex) and MathOverflow question 310957 (mdr, September 19, 2018); disproof of circle maximization"
+      lean: "Mathoverflow310957.holder_isoperimetric_circle_disproof"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "Direct unconditional disproof of the claim that a circle maximizes winding-number enclosed area among admissible alpha-Holder curves for r > 0 and alpha in (1/2, 1)."
+    - source: "Theorem 1.6 (paper/mathoverflow_310957.tex); integrated-shift spectral cap, global maximizer attainment, and endpoint asymptotics"
+      lean: "Mathoverflow310957.holder_isoperimetric_bounds_and_attainment"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "Spectral cap pi^(2*alpha) * r^(2*alpha) / (2 * I_0 * (2*alpha - 1)), Arzela-Ascoli global maximizer attainment, critical blow-up (2/7)*r < (2*alpha - 1) * A_max(r, alpha) <= (1 + eps)*r as alpha -> (1/2)+, and classical limit pi * r^2 as alpha -> 1-."
+    - source: "Theorem 1.7 (paper/mathoverflow_310957.tex); local unit Holder saturation and nowhere-smooth regularity of global maximizers"
+      lean: "Mathoverflow310957.holder_maximizer_nowhere_smooth"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "Every global maximizer has local unit alpha-Holder constant 1 on every nonempty open arc of S_r and fails to be locally C^(0, beta) (for any beta > alpha), locally Lipschitz, or locally C^1 on any open arc."
+    - source: "Theorem 1.8 (paper/mathoverflow_310957.tex); sharp planar Bieberbach isodiametric inequality"
+      lean: "Mathoverflow310957.planar_isodiametric_bieberbach"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "Proves volume(E) <= (pi/4) * D^2 for every planar set E of Euclidean diameter at most D >= 0."
+    - source: "Theorem 1.9 (paper/mathoverflow_310957.tex); bounded-winding isodiametric cap and forced high-multiplicity positive winding"
+      lean: "Mathoverflow310957.holder_bounded_winding_and_self_intersection"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "Proves unsignedEnclosedArea r f <= M * (pi/4) * (pi * r)^(2*alpha) for a.e. M-bounded winding loops, and for every M in N a threshold alpha_M in (1/2, 1) forcing positive-measure {windingNumber > M} for every global maximizer on (1/2, alpha_M)."
+    - source: "Theorem 1.10 (paper/mathoverflow_310957.tex); circular optimality and rigidity for polar star-shaped Holder curves"
+      lean: "Mathoverflow310957.holder_star_shaped_rigidity"
+      module: "Mathoverflow310957"
+      status: "proved"
+      note: "Proves enclosedArea r f <= pi * R_*(alpha)^2 * r^(2*alpha) for all polar star-shaped admissible curves when alpha in [pi/4, 1), and exact iff characterization of equality by constant-speed optimal circles on (pi/4, 1)."

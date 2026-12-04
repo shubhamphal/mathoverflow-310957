@@ -1,0 +1,989 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=6.1in,height=8.6in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[The Planar \texorpdfstring{H\"older}{Holder} Isoperimetric Problem]{The Planar \texorpdfstring{H\"older}{Holder} Isoperimetric Problem: Non-Optimality of Circles, Fractal Extremals, and Star-Shaped Rigidity}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 49Q10, 26A16, 53A04; Secondary 28A75, 42A16, 51M16}
+\keywords{H\"older curve, isoperimetric inequality, winding number, signed enclosed area, Young integral, Parseval--Green identity, epicyclic perturbation, Weierstrass curve, fractal regularity, Bieberbach isodiametric inequality, polar star-shaped curve}
+
+\begin{document}
+
+\begin{abstract}
+For $r > 0$ and $\alpha \in (1/2, 1)$, let $S_r = \{x \in \mathbb{R}^2 : |x| = r\}$ carry its intrinsic path metric $d(x, y) = r\theta$, and consider the class $\mathcal{H}_{r, \alpha}$ of all maps $f : S_r \to \mathbb{R}^2$ satisfying $|f(x) - f(y)| \le d(x, y)^\alpha$ for all $x, y \in S_r$, together with the signed enclosed area $\mathcal{A}(f) = \int_{\mathbb{R}^2} w_f(z)\,dz$ and the unsigned enclosed area $\mathcal{A}_+(f) = \int_{\mathbb{R}^2} |w_f(z)|\,dz$ defined by integrating the topological winding number $w_f$ relative to $f(S_r)$. We resolve the planar H\"older isoperimetric problem by proving that for every $r > 0$ and every $\alpha \in (1/2, 1)$, no map in $\mathcal{H}_{r, \alpha}$ whose image is a circle (or lies inside a circle) maximizes $\mathcal{A}$ or $\mathcal{A}_+$ over $\mathcal{H}_{r, \alpha}$. First, using dyadic polygonal approximation and \texorpdfstring{Fej\'er}{Fejer} regularization, we show with no regularity or simplicity assumptions on $f \in \mathcal{H}_{r, \alpha}$ that $f(S_r)$ has planar Lebesgue measure zero, $w_f \in L^1(\mathbb{R}^2)$, $\sum_{k \in \mathbb{Z}} |k|\,|\hat{f}_k|^2 < \infty$, $\mathcal{A}(f) = \pi \sum_{k \in \mathbb{Z}} k\,|\hat{f}_k|^2$, and the extremal value $\mathcal{A}_{\max}(r, \alpha) = \sup_{f \in \mathcal{H}_{r, \alpha}} \mathcal{A}(f)$ satisfies $\mathcal{A}_{\max}(r, \alpha) = r^{2\alpha}\mathcal{A}_{\max}(1, \alpha)$. Second, we solve the circular-image subproblem in closed form: its maximum is $\pi r^{2\alpha} R_*(\alpha)^2$, attained strictly and uniquely (up to translation and rigid rotation) by positively oriented constant-speed degree-$1$ circles of radius $r^\alpha R_*(\alpha)$, where $R_*(\alpha) = \theta_*(\alpha)^\alpha / (2\sin(\theta_*(\alpha)/2))$ and $\theta_*(\alpha) \in (0, \pi)$ is the unique root of $\theta/2 = \alpha \tan(\theta/2)$. The unit-scale circular maximum $\alpha \mapsto \pi R_*(\alpha)^2$ is strictly unimodal on $(1/2, 1)$, peaking at $\alpha_0 = \frac{1}{2}\cot(1/2) \approx 0.915244$ with value $\pi / (4\sin^2(1/2)) \approx 3.417020 > \pi$ and approaching $\pi$ as $\alpha \to 1^-$. Third, a rescaled high-frequency epicyclic perturbation $t \mapsto \sigma r^\alpha R_*(\alpha) e^{it} + \varepsilon e^{imt}$ satisfies $\mathcal{A}(f) > \pi r^{2\alpha} R_*(\alpha)^2$ for every $r > 0$ and every $\alpha \in (1/2, 1)$, because the H\"older constraint relaxes away from the single macroscopic critical arc $\theta_*(\alpha)$ and has strict infinitesimal slack $O(h^\alpha)$ over $O(h)$ as $h \to 0^+$. Fourth, we prove by Arzel\`a--Ascoli compactness and uniform winding stability that global maximizers exist for all $(r, \alpha)$, and by a localized smooth oscillatory perturbation combined with the Fourier parallelogram identity that every global maximizer locally saturates the unit $\alpha$-H\"older constant at arbitrarily small scales on every nonempty open arc of $S_r$, and in particular fails to be $\beta$-H\"older for any $\beta > \alpha$, fails to be Lipschitz, and fails to be $C^1$ on every nonempty open arc. Fifth, we establish the sharp two-sided bounds and endpoint asymptotics $|\mathcal{A}(f)| \le \pi^{2\alpha} r^{2\alpha} / (2 I_0 (2\alpha - 1))$ with $I_0 = \int_0^{\pi/2} (\sin u / u)^2\,du$, $\lim_{\alpha \to 1^-} \mathcal{A}_{\max}(r, \alpha) = \pi r^2$, and $\frac{2}{7} r \le \liminf_{\alpha \to (1/2)^+} (2\alpha - 1)\mathcal{A}_{\max}(r, \alpha) \le \limsup_{\alpha \to (1/2)^+} (2\alpha - 1)\mathcal{A}_{\max}(r, \alpha) \le r$ (with strict lower bound $(2\alpha - 1)\mathcal{A}_{\max}(r, \alpha) > \frac{2}{7} r$ near $1/2$), which when paired with the sharp planar Bieberbach isodiametric inequality show that $|\mathcal{A}(f)| \le \mathcal{A}_+(f) \le M(\pi/4)(\pi r)^{2\alpha}$ whenever $|w_f| \le M$ almost everywhere and, conversely, force every global maximizer for $\alpha \in (1/2, \alpha_M)$ to achieve strictly positive high-multiplicity winding $w_f(z) > M$ on a set of positive planar measure (for every integer $M \ge 0$, so in particular no global maximizer is a simple closed curve for $\alpha \in (1/2, \alpha_1)$). Finally, in the polar star-shaped subclass $f(r e^{it}) = c + \rho(t) e^{i(t + \varphi_0)}$, we recover full circular optimality across the entire upper regime $\alpha \in [\pi/4, 1)$, where $\mathcal{A}(f) \le \pi r^{2\alpha} R_*(\alpha)^2$, with equality for $\alpha \in (\pi/4, 1)$ if and only if $f$ is a positively oriented constant-speed circle of radius $r^\alpha R_*(\alpha)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Statement of Main Results}
+
+\subsection{The problem and analytic-geometric context}
+
+For a radius $r > 0$, let
+\begin{equation}
+S_r = \{x \in \mathbb{R}^2 : |x| = r\}
+\tag{1.1}
+\end{equation}
+be the circle of radius $r$ in the Euclidean plane $\mathbb{R}^2$ (with standard Euclidean norm $|x| = (x_1^2 + x_2^2)^{1/2}$), endowed with its intrinsic geodesic path distance
+\begin{equation}
+d(x, y) = r\,\angle(x, y) \in [0, \pi r], \qquad x, y \in S_r,
+\tag{1.2}
+\end{equation}
+where $\angle(x, y) = \arccos(\langle x, y \rangle / (|x|\,|y|)) \in [0, \pi]$ denotes the unoriented angle between $x$ and $y$. Given an exponent $\alpha \in (1/2, 1)$, define the admissible class of unit-constant $\alpha$-H\"older loops
+\begin{equation}
+\mathcal{H}_{r, \alpha} = \bigl\{f : S_r \to \mathbb{R}^2 : |f(x) - f(y)| \le d(x, y)^\alpha \text{ for all } x, y \in S_r\bigr\},
+\tag{1.3}
+\end{equation}
+imposing no further regularity, rectifiability, immersion, or embeddedness hypothesis on $f$. For each $f \in \mathcal{H}_{r, \alpha}$, parameterize $S_r$ counterclockwise by $\gamma_r(t) = (r\cos t, r\sin t)$ for $t \in [0, 2\pi]$. Since $f$ is continuous, its image $f(S_r)$ is compact, and for every point $z \in \mathbb{R}^2 \setminus f(S_r)$ there exists a continuous angular lift $\varphi : [0, 2\pi] \to \mathbb{R}$ such that
+\begin{equation}
+f(\gamma_r(t)) - z = |f(\gamma_r(t)) - z|\,(\cos\varphi(t), \sin\varphi(t)) \qquad \text{for all } t \in [0, 2\pi],
+\tag{1.4}
+\end{equation}
+and the integer $w_f(z) = (\varphi(2\pi) - \varphi(0)) / (2\pi) \in \mathbb{Z}$ is independent of the choice of lift. Extending $w_f$ by $w_f(z) = 0$ for $z \in f(S_r)$, define the signed and unsigned enclosed areas of $f$ by
+\begin{equation}
+\mathcal{A}(f) = \int_{\mathbb{R}^2} w_f(z)\,dz, \qquad
+\mathcal{A}_+(f) = \int_{\mathbb{R}^2} |w_f(z)|\,dz,
+\tag{1.5}
+\end{equation}
+with respect to two-dimensional Lebesgue measure $dz$, and define the extremal H\"older enclosed area
+\begin{equation}
+\mathcal{A}_{\max}(r, \alpha) = \sup_{f \in \mathcal{H}_{r, \alpha}} \mathcal{A}(f).
+\tag{1.6}
+\end{equation}
+
+On September 19, 2018, mdr \cite{mdr18} introduced this variational problem under the title H\"older isoperimetric problem and asked whether, for given $r > 0$ and $\alpha \in (1/2, 1)$, the enclosed area $\mathcal{A}(f)$ over $f \in \mathcal{H}_{r, \alpha}$ is maximized by a map sending $S_r$ onto a circle.
+
+At the Lipschitz endpoint $\alpha = 1$, every $f \in \mathcal{H}_{r, 1}$ is $1$-Lipschitz of total length $L(f) \le 2\pi r$, so the classical isoperimetric inequality, proved via Fourier series by Hurwitz \cite{Hur02} and generalized to arbitrary self-intersecting closed curves weighted by winding number by Banchoff and Pohl \cite{BP71} (where $\int_{\mathbb{R}^2} w_f(z)^2\,dz \le L(f)^2 / (4\pi)$, hence $|\mathcal{A}(f)| \le \mathcal{A}_+(f) \le \pi r^2$), shows that the identity map $f(x) = x$ onto the circle $S_r$ achieves the unique maximum $\mathcal{A}_{\max}(r, 1) = \pi r^2$. For fractional exponents $\alpha \in (1/2, 1)$, closed curves of class $C^{0, \alpha}$ need not have finite length, yet the condition $2\alpha > 1$ lies strictly inside the Young integration regime $1/\alpha + 1/\alpha > 1$ established by Young \cite{You36}. Consequently, the differential $1$-form $\frac{1}{2}(x\,dy - y\,dx)$ integrates canonically along every $\alpha$-H\"older loop (see also Harrison and Norton \cite{HN92} for the Gauss--Green theorem on fractal boundaries, Brezis and Nguyen \cite{BN11} for the distributional Jacobian and topological degree in the fractional Sobolev space $W^{1/2, 2}(S^1; \mathbb{R}^2)$ and in $C^{0, \alpha}$ with $\alpha > 1/2$, and Z\"ust \cite{Zue11,Zue19} for H\"older currents and winding-number integrability). In the closely related scale-invariant setting of finite $p$-variation for $p \in [1, 2)$, the Levy area belongs to the second level of the rough-path signature (Lyons, Caruana, and Levy \cite{LCL07}; Friz and Victoir \cite{FV10}; Boedihardjo, Ni, and Qian \cite{BNQ14}), and Galvin \cite{Gal18} gave an elementary dyadic proof that $|\mathcal{A}(f)| \le C_p \|f\|_{p\text{-var}}^2$ for every continuous loop of finite $p$-variation ($1 \le p < 2$), leaving open the determination of sharp constants and extremal shapes. Unlike total length or total $p$-variation, however, the metric H\"older seminorm $\sup_{x \ne y} |f(x) - f(y)| / d(x, y)^\alpha$ is \emph{not} reparametrization-invariant: it couples the planar geometry of the curve directly to every chordal scale $h = d(x, y) \in (0, \pi r]$ on the parameter circle $S_r$.
+
+\subsection{Overview of main results}
+
+We give a complete negative solution to the question of mdr \cite{mdr18} for \emph{every} radius $r > 0$ and \emph{every} H\"older exponent $\alpha \in (1/2, 1)$---both for the signed enclosed area $\mathcal{A}(f)$ and for the unsigned enclosed area $\mathcal{A}_+(f)$, and even if one permits maps into arbitrary circles or circular arcs---and we develop a comprehensive variational, spectral, regularity, and topological theory of the planar H\"older isoperimetric problem across all regimes of $\alpha \in (1/2, 1)$. Identifying $\mathbb{R}^2 \simeq \mathbb{C}$ via $(x_1, x_2) \leftrightarrow x_1 + i x_2$, we write $F(t) = f(\gamma_r(t))$ and denote the complex Fourier coefficients of $f$ by
+\begin{equation}
+\hat{f}_k = \frac{1}{2\pi} \int_0^{2\pi} F(t)\,e^{-ikt}\,dt, \qquad k \in \mathbb{Z}.
+\tag{1.7}
+\end{equation}
+
+Our first theorem establishes unconditional measure-theoretic well-posedness, the fractional Parseval--Green identity, translation invariance, and exact $r^{2\alpha}$ homogeneity of the problem without invoking any external machinery from fractional currents or rough paths.
+
+\begin{theorem}[Well-posedness, Parseval--Green identity, and scaling]
+Let $r > 0$ and $\alpha \in (1/2, 1)$.
+
+(i) For every $f \in \mathcal{H}_{r, \alpha}$, the map $f$ is continuous, its image $f(S_r)$ has two-dimensional Lebesgue measure zero, both $w_f$ and $|w_f|$ belong to $L^1(\mathbb{R}^2)$ with $|\mathcal{A}(f)| \le \mathcal{A}_+(f)$, the weighted Fourier series $\sum_{k \in \mathbb{Z}} |k|\,|\hat{f}_k|^2$ converges, the Parseval--Green formula
+\begin{equation}
+\mathcal{A}(f) = \pi \sum_{k \in \mathbb{Z}} k\,|\hat{f}_k|^2
+\tag{1.8}
+\end{equation}
+holds, and $\mathcal{A}(f + v) = \mathcal{A}(f)$ for every translation vector $v \in \mathbb{R}^2$.
+
+(ii) The extremal enclosed area scales according to $\mathcal{A}_{\max}(r, \alpha) = r^{2\alpha}\,\mathcal{A}_{\max}(1, \alpha)$.
+
+\end{theorem}
+
+Our second and third theorems solve the circular-image subproblem in closed form, covering maps of any topological degree $m \in \mathbb{Z}$ and arbitrary non-uniform reparametrizations, and determine the exact unimodal profile of the maximal circular area across $\alpha \in (1/2, 1)$. Define the unit-scale optimal circle radius
+\begin{equation}
+R_*(\alpha) = \inf_{\theta \in (0, \pi]} \frac{\theta^\alpha}{2\sin(\theta/2)}.
+\tag{1.9}
+\end{equation}
+
+\begin{theorem}[Exact solution and rigidity of the circular subproblem]
+Let $r > 0$ and $\alpha \in (1/2, 1)$.
+
+(i) There exists a unique $\theta_*(\alpha) \in (0, \pi)$ satisfying $\theta_*(\alpha)/2 = \alpha \tan(\theta_*(\alpha)/2)$. One has
+\begin{equation}
+R_*(\alpha) = \frac{\theta_*(\alpha)^\alpha}{2\sin(\theta_*(\alpha)/2)} > 0,
+\tag{1.10}
+\end{equation}
+and $\theta^\alpha / (2\sin(\theta/2)) > R_*(\alpha)$ for every $\theta \in (0, \pi] \setminus \{\theta_*(\alpha)\}$.
+
+(ii) Every positively oriented constant-speed circle $f(\gamma_r(t)) = c + r^\alpha R_*(\alpha)\,(\cos(t + \varphi_0), \sin(t + \varphi_0))$ belongs to $\mathcal{H}_{r, \alpha}$, maps $S_r$ onto the circle of radius $r^\alpha R_*(\alpha)$ centered at $c$, and achieves $\mathcal{A}(f) = \mathcal{A}_+(f) = \pi r^{2\alpha} R_*(\alpha)^2$.
+
+(iii) Conversely, for every $g \in \mathcal{H}_{r, \alpha}$ whose image is contained in some Euclidean circle (allowing degenerate radius $0$ or proper arcs), one has $\mathcal{A}(g) \le \mathcal{A}_+(g) \le \pi r^{2\alpha} R_*(\alpha)^2$. Equality $\mathcal{A}(g) = \pi r^{2\alpha} R_*(\alpha)^2$ holds if and only if $g$ is a positively oriented constant-speed circle of radius $r^\alpha R_*(\alpha)$ for some center $c \in \mathbb{R}^2$ and phase $\varphi_0 \in \mathbb{R}$.
+
+\end{theorem}
+
+Notice that a degree-$m$ cover ($|m| \ge 2$) of a circle of radius $R$ attains its tightest chordal constraint at $\theta = \theta_*(\alpha) / |m| \in (0, \pi)$ (since $|m|\theta/2 = \theta_*(\alpha)/2 \in (0, \pi/2)$), which enforces $R \le |m|^{-\alpha} r^\alpha R_*(\alpha)$ and hence $\mathcal{A}_+(g) = |m|\,\pi R^2 \le |m|^{1 - 2\alpha}\,\pi r^{2\alpha} R_*(\alpha)^2 < \pi r^{2\alpha} R_*(\alpha)^2$ precisely because $2\alpha > 1$. Non-uniform degree-$1$ parametrizations are eliminated by a discrete pigeonhole increment lemma on the circle using the strict minimum at the single angle $\theta_*(\alpha)$.
+
+\begin{theorem}[Strict unimodality and anomalous overshoot of the optimal circle area]
+The optimal circle radius $R_*(\alpha)$ and unit-scale optimal circle area $\pi R_*(\alpha)^2$ satisfy the following properties on $(1/2, 1)$:
+
+(i) For $\alpha_0 = \frac{1}{2}\cot(1/2) \in (1/2, 1)$, one has $\theta_*(\alpha_0) = 1$, $R_*(\alpha_0) = 1 / (2\sin(1/2)) > 1$, and $\pi R_*(\alpha_0)^2 = \pi / (4\sin^2(1/2)) > \pi$.
+
+(ii) The function $\alpha \mapsto R_*(\alpha)$ (and hence $\alpha \mapsto \pi R_*(\alpha)^2$) is strictly increasing on $(1/2, \alpha_0]$ and strictly decreasing on $[\alpha_0, 1)$, so $\alpha_0$ is its unique global maximizer on $(1/2, 1)$.
+
+(iii) At the threshold $\alpha = \pi/4$, one has $\theta_*(\pi/4) = \pi/2$ and $R_*(\pi/4) = (\pi/2)^{\pi/4} / \sqrt{2} > 1$; moreover $\lim_{\alpha \to 1^-} R_*(\alpha) = 1$ and $\lim_{\alpha \to 1^-} \pi R_*(\alpha)^2 = \pi$.
+
+\end{theorem}
+
+The strict overshoot $R_*(\alpha) > 1$ throughout $(0.768177\ldots, 1)$ is a striking metric feature of $S_1$: although $d(x, y) \le 1$ shrinks $d(x, y)^\alpha \ge d(x, y)$ in favor of larger circles, arcs with $d(x, y) \in (1, \pi]$ satisfy $d(x, y)^\alpha < d(x, y)$, yet the chord-to-arc deficit $2\sin(\theta/2) < \theta$ absorbs that tightening and permits a circle of radius up to $1 / (2\sin(1/2)) \approx 1.042915$ (area $\approx 3.417020 > \pi$) when $\theta_*(\alpha) = 1$.
+
+Our fourth and fifth theorems prove that even this optimal circle is \emph{strictly suboptimal} at every single pair $(r, \alpha) \in (0, \infty) \times (1/2, 1)$, giving the unconditional disproof of the circular maximizer conjecture.
+
+\begin{theorem}[Circles are never optimal for signed or unsigned H\"older enclosed area]
+For every $r > 0$ and every $\alpha \in (1/2, 1)$, there exists an admissible curve $f \in \mathcal{H}_{r, \alpha}$ (explicitly, a smooth two-harmonic epicycle $F(t) = r^\alpha(\sigma R_*(\alpha) e^{it} + \varepsilon e^{imt})$ with integer frequency $m \ge 2$, $\sigma \in (0, 1)$, and $\varepsilon > 0$) such that
+\begin{equation}
+\pi r^{2\alpha} R_*(\alpha)^2 < \mathcal{A}(f) \le \mathcal{A}_+(f),
+\tag{1.11}
+\end{equation}
+and consequently $\mathcal{A}(g) \le \mathcal{A}_+(g) < \mathcal{A}(f) \le \mathcal{A}_+(f)$ for every $g \in \mathcal{H}_{r, \alpha}$ whose image is contained in a Euclidean circle.
+
+\end{theorem}
+
+\begin{theorem}[Negative resolution of the H\"older isoperimetric circle question]
+It is false that for all $r > 0$ and $\alpha \in (1/2, 1)$ there exists $f \in \mathcal{H}_{r, \alpha}$ mapping $S_r$ onto a circle such that $\mathcal{A}(g) \le \mathcal{A}(f)$ for all $g \in \mathcal{H}_{r, \alpha}$. In fact, the negation holds pointwise at every $(r, \alpha) \in (0, \infty) \times (1/2, 1)$.
+
+\end{theorem}
+
+The analytic reason behind Theorem 1.4 is transparent. For the optimal unit-scale circle $F_0(t) = R_*(\alpha) e^{it}$, the normalized chordal slack
+\begin{equation}
+\Phi_\alpha(h) = h^\alpha - 2 R_*(\alpha)\sin(h/2), \qquad h \in (0, \pi],
+\tag{1.12}
+\end{equation}
+vanishes \emph{only} at the single interior point $h = \theta_*(\alpha) \in (0, \pi)$ and behaves like $h^\alpha(1 - R_*(\alpha) h^{1 - \alpha}) \sim h^\alpha$ near $h = 0$. Perturbing $F_0$ to $F(t) = \sigma R_*(\alpha) e^{it} + \varepsilon e^{imt}$ with a large integer $m \ge 2$, small amplitude $\varepsilon = c_0 m^{-\alpha}$, and multiplicative damping $1 - \sigma = C_1 \varepsilon$ costs only $2\pi R_*(\alpha)^2 C_1 \varepsilon = O(m^{-\alpha})$ in the fundamental mode while adding $\pi m \varepsilon^2 = \pi c_0^2 m^{1 - 2\alpha}$ in the $m$-th Fourier mode. Because $\alpha < 1$, we have $1 - 2\alpha > -\alpha$---their difference is $1 - \alpha > 0$---so $\pi m \varepsilon^2$ strictly dominates the damping loss for all sufficiently large $m$, while simultaneously $2\varepsilon|\sin(mh/2)| \le \varepsilon m h$ fits inside the short-range slack $\frac{1}{2} h^\alpha$ for $h \le m^{-1}$ and $2\varepsilon$ fits inside the damped macroscopic slack $h^\alpha - 2\sigma R_*(\alpha)\sin(h/2) \ge (1 - \sigma)\cdot 2 R_*(\alpha)\sin(h/2)$ for $h > m^{-1}$.
+
+Once circles are ruled out, two structural questions become central: do global maximizers exist, and what are their regularity, asymptotic size, and topology. Theorems 1.6--1.9 answer all of these questions. Define the normalized sinc-squared integral
+\begin{equation}
+I_0 = \int_0^{\pi/2} \left(\frac{\sin u}{u}\right)^2 du \approx 1.2153172796.
+\tag{1.13}
+\end{equation}
+
+\begin{theorem}[Sharp spectral bounds, existence of global maximizers, and endpoint asymptotics]
+The extremal enclosed area $\mathcal{A}_{\max}(r, \alpha)$ obeys the following properties:
+
+(i) One has $I_0 > 0$, every $f \in \mathcal{H}_{r, \alpha}$ ($r > 0$, $\alpha \in (1/2, 1)$) obeys $|\mathcal{A}(f)| \le \pi^{2\alpha} r^{2\alpha} / (2 I_0 (2\alpha - 1))$, and there exists a global maximizer $f_* \in \mathcal{H}_{r, \alpha}$ attaining $\mathcal{A}(f_*) = \mathcal{A}_{\max}(r, \alpha)$, with
+\begin{equation}
+\pi r^{2\alpha} R_*(\alpha)^2 < \mathcal{A}_{\max}(r, \alpha) \le \frac{\pi^{2\alpha} r^{2\alpha}}{2 I_0 (2\alpha - 1)}.
+\tag{1.14}
+\end{equation}
+
+(ii) In the Lipschitz limit $\alpha \to 1^-$, for every $r > 0$,
+\begin{equation}
+\lim_{\alpha \to 1^-} \mathcal{A}_{\max}(r, \alpha) = \pi r^2.
+\tag{1.15}
+\end{equation}
+
+(iii) In the critical Young limit $\alpha \to (1/2)^+$, the extremal area blows up at the exact rate $\Theta((2\alpha - 1)^{-1})$: for every $r > 0$, there exists $\delta > 0$ such that for all $\alpha \in (1/2, 1/2 + \delta)$,
+\begin{equation}
+\frac{2}{7}\,r < (2\alpha - 1)\,\mathcal{A}_{\max}(r, \alpha),
+\tag{1.16}
+\end{equation}
+and conversely for every $r > 0$ and every $\varepsilon > 0$, there exists $\delta > 0$ such that $(2\alpha - 1)\,\mathcal{A}_{\max}(r, \alpha) \le (1 + \varepsilon)\,r$ for all $\alpha \in (1/2, 1/2 + \delta)$.
+
+\end{theorem}
+
+\begin{theorem}[Local unit \texorpdfstring{H\"older}{Holder} saturation and nowhere-smooth fractal regularity of global maximizers]
+Let $r > 0$, let $\alpha \in (1/2, 1)$, and let $f \in \mathcal{H}_{r, \alpha}$ be any global maximizer of $\mathcal{A}$ over $\mathcal{H}_{r, \alpha}$.
+
+(i) Local unit $\alpha$-H\"older saturation: for every nonempty open set $U \subseteq S_r$, every $\delta > 0$, and every $\kappa < 1$, there exist $x, y \in U$ such that $0 < d(x, y) < \delta$ and $|f(x) - f(y)| > \kappa\,d(x, y)^\alpha$.
+
+(ii) Nowhere higher H\"older regularity: for every nonempty open set $U \subseteq S_r$ and every $\beta > \alpha$, there exists no constant $C \in \mathbb{R}$ such that $|f(x) - f(y)| \le C\,d(x, y)^\beta$ for all $x, y \in U$.
+
+(iii) Nowhere local Lipschitz regularity: for every nonempty open set $U \subseteq S_r$, there exists no constant $L \in \mathbb{R}$ such that $|f(x) - f(y)| \le L\,d(x, y)$ for all $x, y \in U$.
+
+(iv) Nowhere $C^1$ regularity: for every nonempty open interval $(a, b) \subset \mathbb{R}$, the angular representation $t \mapsto f(\gamma_r(t))$ does not agree on $(a, b)$ with any $C^1$ map $g : (a, b) \to \mathbb{R}^2$.
+
+\end{theorem}
+
+Theorem 1.7 shows that true H\"older isoperimetric extremals are uniformly rough at \emph{every} point and at \emph{every} infinitesimal scale: not only do they admit no microscopic $C^1$, Lipschitz, or $C^{0, \beta}$ ($\beta > \alpha$) arc, they cannot even drop their local $\alpha$-H\"older constant to any $\kappa < 1$ on any nonempty open arc. The proof requires no smoothness of $f$ outside $U$: if $|f(x) - f(y)| \le \kappa\,d(x, y)^\alpha$ with $\kappa \in (0, 1)$ for all $x, y$ in a small arc $(a, b)$ with $d(x, y) < \delta$, we localize a high-frequency positively oriented bump $W_m(t) = \varepsilon\,\chi(t)\,e^{imt}$ with smooth cutoff $\chi$ compactly supported inside $(a, b)$, set $\varepsilon = c_0(1 - \kappa) m^{-\alpha}$, shrink $F$ slightly to $\sigma F$ with $1 - \sigma = O(\varepsilon)$, and consider the symmetric pair $G_\pm(t) = \sigma F(t) \pm W_m(t)$. By the parallelogram identity applied mode-by-mode in (1.8),
+\begin{equation}
+\frac{\mathcal{A}(G_+) + \mathcal{A}(G_-)}{2} = \sigma^2 \mathcal{A}(F) + \mathcal{A}(W_m),
+\tag{1.17}
+\end{equation}
+eliminating the rough cross-term between $F$ and $W_m$ completely, whereas the added area $\mathcal{A}(W_m) = \frac{1}{2} m \varepsilon^2 \int_0^{2\pi} \chi(t)^2\,dt = \Theta(m^{1 - 2\alpha})$ strictly beats the $O(m^{-\alpha})$ shrinkage cost $(1 - \sigma^2)\mathcal{A}(F)$ for large $m$ because $\alpha < 1$, and the strict local gap $(1 - \kappa)(rh)^\alpha$ absorbs $|W_m(t + h) - W_m(t)|$ at all short scales $h \le \eta$.
+
+To distinguish the embedded (or bounded-winding) regime from the unrestricted regime near $\alpha = 1/2$, we establish the sharp planar Bieberbach isodiametric inequality \cite{Bie15} and apply it to the winding support $\{z \in \mathbb{R}^2 : w_f(z) \ne 0\}$, whose diameter never exceeds $(\pi r)^\alpha$.
+
+\begin{theorem}[Sharp planar Bieberbach isodiametric inequality]
+Let $D \ge 0$ and let $E \subseteq \mathbb{R}^2$ be any subset such that $|z_1 - z_2| \le D$ for all $z_1, z_2 \in E$. Then its two-dimensional Lebesgue outer measure satisfies
+\begin{equation}
+|E| \le \frac{\pi}{4}\,D^2.
+\tag{1.18}
+\end{equation}
+
+\end{theorem}
+
+\begin{theorem}[Bounded-winding isodiametric ceiling and forced high-multiplicity self-intersection near $\alpha = 1/2$]
+The winding multiplicity of H\"older curves obeys the following sharp dichotomy:
+
+(i) For every $r > 0$, every $\alpha \in (1/2, 1)$, every integer $M \ge 0$, and every $f \in \mathcal{H}_{r, \alpha}$ satisfying $|w_f(z)| \le M$ for almost every $z \in \mathbb{R}^2$,
+\begin{equation}
+|\mathcal{A}(f)| \le \mathcal{A}_+(f) \le M\,\frac{\pi}{4}\,(\pi r)^{2\alpha}.
+\tag{1.19}
+\end{equation}
+In particular, every curve in $\mathcal{H}_{r, \alpha}$ with $|w_f| \le 1$ almost everywhere (hence every Jordan curve in $\mathcal{H}_{r, \alpha}$) satisfies $|\mathcal{A}(f)| \le \mathcal{A}_+(f) \le \frac{\pi}{4}(\pi r)^{2\alpha}$, whose limit $\frac{\pi^2}{4}\,r$ as $\alpha \to (1/2)^+$ remains finite.
+
+(ii) Conversely, for every integer $M \ge 0$, there exists $\alpha_M \in (1/2, 1)$ such that for every $\alpha \in (1/2, \alpha_M)$, every $r > 0$, and every global maximizer $f \in \mathcal{H}_{r, \alpha}$, the positively wound high-multiplicity set $\{z \in \mathbb{R}^2 : w_f(z) > M\}$ has strictly positive two-dimensional Lebesgue measure. In particular, for $M = 1$, every global maximizer on $(1/2, \alpha_1)$ satisfies $w_f(z) \ge 2$ on a set of positive measure and therefore cannot be a simple closed curve, and the essential supremum of $w_f$ diverges to $+\infty$ as $\alpha \to (1/2)^+$.
+
+\end{theorem}
+
+Finally, since epicyclic perturbations introduce rapid tangential oscillations that destroy radial star-shapedness once $m$ is large, it is natural to ask whether constant-speed circles recover optimality inside the polar star-shaped class
+\begin{equation}
+\mathcal{S}_{r, \alpha} = \bigl\{f \in \mathcal{H}_{r, \alpha} : F(t) = c + \rho(t)\,e^{i(t + \varphi_0)} \text{ with } \rho \in C(\mathbb{R}; [0, \infty))\ 2\pi\text{-periodic}\bigr\}.
+\tag{1.20}
+\end{equation}
+In contrast, throughout the upper interval $\alpha \in [\pi/4, 1)$---characterized by $\theta_*(\alpha) \in (0, \pi/2]$, hence $\cos\theta_*(\alpha) \ge 0$---constant-speed circles completely recover isoperimetric optimality.
+
+\begin{theorem}[Circular optimality and rigidity for polar star-shaped curves on {$[\pi/4, 1)$}]
+Let $r > 0$ and $\alpha \in [\pi/4, 1)$, and let $f \in \mathcal{S}_{r, \alpha}$ with radial profile $\rho$. Then $\mathcal{A}(f) = \frac{1}{2} \int_0^{2\pi} \rho(t)^2\,dt$ and
+\begin{equation}
+\mathcal{A}(f) \le \pi r^{2\alpha} R_*(\alpha)^2.
+\tag{1.21}
+\end{equation}
+Moreover, if $\alpha \in (\pi/4, 1)$, then equality $\mathcal{A}(f) = \pi r^{2\alpha} R_*(\alpha)^2$ holds if and only if $f$ is a positively oriented constant-speed circle of radius $r^\alpha R_*(\alpha)$ centered at some $c \in \mathbb{R}^2$.
+\end{theorem}
+
+Theorem 1.10 rests on a sharp Euclidean chordal identity: for $F(t) = c + \rho(t) e^{i(t + \varphi_0)}$ and any shift $\theta \in (0, \pi]$,
+\begin{equation}
+\rho(t)^2 + \rho(t + \theta)^2 - 2\rho(t)\rho(t + \theta)\cos\theta = |F(t + \theta) - F(t)|^2 \le (r\theta)^{2\alpha}.
+\tag{1.22}
+\end{equation}
+When $\alpha \in [\pi/4, 1)$, the critical angle obeys $\theta_*(\alpha) \in (0, \pi/2]$, so $\cos\theta_*(\alpha) \ge 0$; rewriting the left-hand side of (1.22) at $\theta = \theta_*(\alpha)$ as $(1 - \cos\theta_*)(\rho(t)^2 + \rho(t + \theta_*)^2) + \cos\theta_*(\rho(t) - \rho(t + \theta_*))^2$ and integrating over $t \in [0, 2\pi]$ immediately gives $4\sin^2(\theta_*/2) \int_0^{2\pi} \rho(t)^2\,dt \le 2\pi(r\theta_*)^{2\alpha}$, that is, $\mathcal{A}(f) \le \pi r^{2\alpha} R_*(\alpha)^2$. When $\alpha \in (\pi/4, 1)$, strict positivity $\cos\theta_*(\alpha) > 0$ forces both $\rho(t + \theta_*) = \rho(t)$ and $2(1 - \cos\theta_*)\rho(t)^2 = (r\theta_*)^{2\alpha}$, hence $\rho(t) = r^\alpha R_*(\alpha)$ identically. Thus the failure of circular optimality in Theorem 1.4 on $[\pi/4, 1)$ is a genuinely \emph{non-star-shaped} phenomenon driven by tangential epicyclic looping.
+
+Table 1 summarizes the certified numerical values (rounded to six decimal places) of $\theta_*(\alpha)$, $R_*(\alpha)$, the optimal circular area $\pi R_*(\alpha)^2$, the sharp Bieberbach simple-loop upper bound $\frac{\pi}{4}\pi^{2\alpha}$ from Theorem 1.9(i), and the explicit spectral upper bound $\pi^{2\alpha} / (2 I_0 (2\alpha - 1))$ from Theorem 1.6(i) at unit radius $r = 1$.
+
+\begin{table}[htbp]
+\centering
+\caption{Unit-scale circular optimum, Bieberbach simple-curve ceiling, and integrated-shift Fourier ceiling across $\alpha \in (1/2, 1)$.}
+\label{tab:constants}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\alpha$ & $\theta_*(\alpha)$ & $R_*(\alpha)$ & $\pi R_*(\alpha)^2$ & $(\pi/4)\pi^{2\alpha}$ & $\pi^{2\alpha}/(2 I_0 (2\alpha - 1))$ \\
+\midrule
+$0.51$ & $2.309955$ & $0.837700$ & $2.204584$ & $2.524543$ & $66.121577$ \\
+$0.55$ & $2.222364$ & $0.865570$ & $2.353715$ & $2.766653$ & $14.492563$ \\
+$0.60$ & $2.105589$ & $0.899641$ & $2.542660$ & $3.102200$ & $8.125127$ \\
+$0.65$ & $1.979327$ & $0.932358$ & $2.730958$ & $3.478442$ & $6.073708$ \\
+$0.70$ & $1.841574$ & $0.963045$ & $2.913690$ & $3.900315$ & $5.107756$ \\
+$0.75$ & $1.689462$ & $0.990832$ & $3.084255$ & $4.373355$ & $4.581790$ \\
+$0.80$ & $1.518615$ & $1.014554$ & $3.233703$ & $4.903765$ & $4.281233$ \\
+$0.85$ & $1.321713$ & $1.032558$ & $3.349491$ & $5.498506$ & $4.114690$ \\
+$0.90$ & $1.084562$ & $1.042252$ & $3.412676$ & $6.165377$ & $4.037013$ \\
+$0.95$ & $0.770736$ & $1.038623$ & $3.388953$ & $6.913129$ & $4.023672$ \\
+$0.99$ & $0.346064$ & $1.015729$ & $3.241196$ & $7.576116$ & $4.049590$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three notable landmarks complement Table 1: as $\alpha \to (1/2)^+$, $\theta_*(\alpha) \to 2.331122\ldots$, $R_*(\alpha) \to 0.830677\ldots$, and $\pi R_*(\alpha)^2 \to 2.167778\ldots$; the unit-radius crossing $R_*(\alpha) = 1$ ($\pi R_*(\alpha)^2 = \pi$) occurs at $\alpha \approx 0.768177$ ($\theta_* \approx 1.629819$), just below the star-shaped rigidity point $\alpha = \pi/4 \approx 0.785398$ where $\theta_*(\pi/4) = \pi/2$, $R_*(\pi/4) \approx 1.008132$, and $\pi R_*(\pi/4)^2 \approx 3.192892$; and the unique circular maximum sits at $\alpha_0 = \frac{1}{2}\cot(1/2) \approx 0.915244$, where $\theta_*(\alpha_0) = 1$, $R_*(\alpha_0) \approx 1.042915$, and $\pi R_*(\alpha_0)^2 \approx 3.417020$. Note also that the two upper bounds in Table 1 cross at $\alpha = \frac{1}{2} + (\pi I_0)^{-1} \approx 0.761915$: the Bieberbach bound is tighter for bounded-winding curves below that exponent, whereas the universal Fourier bound dominates above it and stays within a modest factor of $\pi$ all the way to $\alpha = 1^-$ (taking value $\pi^2 / (2 I_0) \approx 4.060505$ at $\alpha = 1$, and refining to $\pi$ as $\alpha \to 1^-$ by Theorem 1.6(ii)).
+
+The remainder of the paper is organized as follows. Section 2 establishes the dyadic shoelace $L^1$ theory of the winding number, the Parseval--Green identity, and scaling (Theorem 1.1). Section 3 solves the circular subproblem and proves strict unimodality (Theorems 1.2 and 1.3). Section 4 constructs the epicyclic counterexamples and resolves the main question (Theorems 1.4 and 1.5). Section 5 proves the sharp spectral bounds, existence of global maximizers, nowhere-$C^1$ / nowhere-Lipschitz fractal regularity, endpoint asymptotics, Bieberbach's inequality, and forced self-intersection (Theorems 1.6--1.9). Section 6 proves the polar star-shaped isoperimetric inequality and rigidity on $[\pi/4, 1)$ (Theorem 1.10).
+
+\section{Dyadic Winding Theory, Parseval--Green Identity, and Scaling}
+
+\subsection{Angular parameterization and zero planar measure of \texorpdfstring{H\"older}{Holder} images}
+
+Fix $r > 0$ and define the cyclic angular distance on $\mathbb{R} / 2\pi\mathbb{Z}$ by
+\begin{equation}
+\delta(t, s) = \pi - \bigl|(t - s - 2\pi\lfloor (t - s)/(2\pi) \rfloor) - \pi\bigr| = \min_{k \in \mathbb{Z}} |t - s - 2\pi k| \in [0, \pi].
+\tag{2.1}
+\end{equation}
+For $\gamma_r(t) = (r\cos t, r\sin t) \in S_r$, we have $|\gamma_r(t) - \gamma_r(s)| = 2r|\sin((t - s)/2)| = 2r\sin(\delta(t, s)/2)$ and $\langle \gamma_r(t), \gamma_r(s) \rangle = r^2\cos(t - s) = r^2\cos\delta(t, s)$, whence $d(\gamma_r(t), \gamma_r(s)) = r\,\delta(t, s)$. In particular, $d$ is a metric on $S_r$ of diameter $\pi r$, and for any $\alpha > 0$ a map $f : S_r \to \mathbb{R}^2$ lies in $\mathcal{H}_{r, \alpha}$ if and only if its $2\pi$-periodic lift $F(t) = f(\gamma_r(t)) \in \mathbb{C}$ satisfies
+\begin{equation}
+|F(t + h) - F(t)| \le (r h)^\alpha \qquad \text{for all } t \in \mathbb{R} \text{ and all } h \in (0, \pi].
+\tag{2.2}
+\end{equation}
+
+\begin{lemma}[Continuity, null image, and winding-support diameter]
+Let $r > 0$ and $f \in \mathcal{H}_{r, \alpha}$.
+
+(i) If $\alpha > 0$, then $f$ is continuous on $S_r$ (since $d(x, y) \le (\pi/2)|x - y|$ for all $x, y \in S_r$).
+
+(ii) If $\alpha > 1/2$, then the planar Lebesgue measure of $f(S_r)$ is zero.
+
+(iii) If $\alpha > 0$ and $z_1, z_2 \in \mathbb{R}^2$ satisfy $w_f(z_1) \ne 0$ and $w_f(z_2) \ne 0$, then $|z_1 - z_2| \le (\pi r)^\alpha$.
+
+\end{lemma}
+
+\begin{proof}
+(i) For $x = \gamma_r(t)$ and $y = \gamma_r(s)$, $|x - y| = 2r\sin(\delta(t, s)/2) \ge (2/\pi) r\delta(t, s) = (2/\pi) d(x, y)$ by concavity of $\sin$ on $[0, \pi/2]$, so $|f(x) - f(y)| \le ((\pi/2)|x - y|)^\alpha$.
+
+(ii) For any integer $N \ge 1$, partition $[0, 2\pi]$ into $N$ equal intervals of length $2\pi / N$ with midpoints $c_j = (2j + 1)\pi / N$ ($0 \le j < N$). Every $u \in [0, 2\pi]$ lies within $\pi / N$ of some $c_j$, so by (2.2), $f(S_r) \subseteq \bigcup_{j=0}^{N-1} \overline{B}(F(c_j), (\pi r / N)^\alpha)$. By subadditivity of Lebesgue measure,
+\begin{equation}
+|f(S_r)| \le N \cdot \pi \left(\frac{\pi r}{N}\right)^{2\alpha} = \pi (\pi r)^{2\alpha} N^{1 - 2\alpha}.
+\tag{2.3}
+\end{equation}
+Since $1 - 2\alpha < 0$, the right-hand side tends to $0$ as $N \to \infty$, giving $|f(S_r)| = 0$.
+
+(iii) Assume $z_1 \ne z_2$ and set $u = z_1 - z_2 \ne 0$. If $\langle f(x) - z_1, u \rangle < 0$ held for every $x \in S_r$, then $t \mapsto -(F(t) - z_1)\overline{u}$ would map $[0, 2\pi]$ into the open right half-plane $\mathrm{Re}\,\zeta > 0$, where the principal branch $\mathrm{arg}$ is continuous, forcing $w_f(z_1) = 0$. Hence there exists $x_1 \in S_r$ with $\langle f(x_1) - z_1, u \rangle \ge 0$. Applying the same argument to $z_2$ and $-u$ gives $x_2 \in S_r$ with $\langle f(x_2) - z_2, u \rangle \le 0$. Then
+\[
+|u|^2 \le \langle (f(x_1) - z_1) - (f(x_2) - z_2) + u, u \rangle = \langle f(x_1) - f(x_2), u \rangle \le |f(x_1) - f(x_2)|\,|u| \le (\pi r)^\alpha |u|,
+\]
+and dividing by $|u| > 0$ yields $|z_1 - z_2| \le (\pi r)^\alpha$. Q.E.D.
+
+We also record the elementary winding number properties used repeatedly below. For any continuous closed curve $\Gamma : [0, 2\pi] \to \mathbb{C} \setminus \{0\}$ with $\Gamma(2\pi) = \Gamma(0)$, uniform continuity on $[0, 2\pi]$ produces a continuous lift $\varphi : [0, 2\pi] \to \mathbb{R}$ with $\Gamma(t) = |\Gamma(t)| e^{i\varphi(t)}$, unique up to adding $2\pi k$ ($k \in \mathbb{Z}$), so $\mathrm{Ind}(\Gamma) = (\varphi(2\pi) - \varphi(0)) / (2\pi) \in \mathbb{Z}$ is well defined. If $|\Gamma_1(t) - \Gamma_0(t)| < |\Gamma_0(t)|$ on $[0, 2\pi]$, then $\mathrm{Re}(\Gamma_1(t)/\Gamma_0(t)) > 0$, so $\varphi_0(t) + \mathrm{arg}(\Gamma_1(t)/\Gamma_0(t))$ lifts $\Gamma_1$ and gives $\mathrm{Ind}(\Gamma_1) = \mathrm{Ind}(\Gamma_0)$ (Rouche stability), implying homotopy invariance in $\mathbb{C} \setminus \{0\}$ and vanishing of $\mathrm{Ind}(\Gamma)$ whenever $\Gamma([0, 2\pi])$ omits a closed ray $\{s u : s \le 0\}$ ($u \ne 0$).
+
+\end{proof}
+
+\subsection{Dyadic polygonal approximation and \texorpdfstring{$L^1$}{L1} convergence of winding numbers}
+
+For a closed $N$-gon ($N \ge 1$) with vertices $v_0, v_1, \dots, v_N \in \mathbb{C}$ ($v_N = v_0$), let $P_N : [0, 2\pi] \to \mathbb{C}$ interpolate linearly from $v_j$ to $v_{j+1}$ on $[2\pi j / N, 2\pi(j+1)/N]$. For every $z \in \mathbb{C}$ not lying on any closed edge $[v_j, v_{j+1}]$, the quotient $((1 - u)v_j + u v_{j+1} - z) / (v_j - z)$ lies in the slit plane $\mathbb{C} \setminus (-\infty, 0]$ for all $u \in [0, 1]$, so gluing the principal-argument increments gives
+\begin{equation}
+2\pi\,\mathrm{Ind}(P_N - z) = \sum_{j=0}^{N-1} \mathrm{arg}\left(\frac{v_{j+1} - z}{v_j - z}\right).
+\tag{2.4}
+\end{equation}
+Specializing to a triangle $(a, b, c) \in \mathbb{C}^3$ with oriented determinant $D = \mathrm{Im}(\overline{b - a}(c - a))$ and winding function $\tau_{a, b, c}(z)$, for $z$ off the three closed edges (a set of planar measure zero) we evaluate $\tau_{a, b, c}(z)$ directly in barycentric coordinates $z = a + s(b - a) + t(c - a)$: if $D = 0$, the three vertices are collinear and $\tau_{a, b, c} = 0$ almost everywhere; if $D \ne 0$, then for $z$ inside the open simplex $\{s > 0,\,t > 0,\,s + t < 1\}$ all three edge ratios have imaginary parts of the same strict sign as $D$, forcing $2\pi \tau_{a, b, c}(z) \in (0, 3\pi)$ when $D > 0$ (hence $\tau_{a, b, c}(z) = 1$) and $2\pi \tau_{a, b, c}(z) \in (-3\pi, 0)$ when $D < 0$ (hence $\tau_{a, b, c}(z) = -1$), whereas for $z$ outside the closed simplex the triangle sits inside an open half-plane (or omits a ray from $z$) so $\tau_{a, b, c}(z) = 0$. Since the affine Jacobian has determinant $D$ and the unit simplex has area $1/2$, we obtain $\tau_{a, b, c} \in L^1(\mathbb{R}^2)$ and
+\begin{equation}
+\int_{\mathbb{R}^2} \tau_{a, b, c}(z)\,dz = \frac{1}{2}\,\mathrm{Im}\bigl(\overline{b - a}(c - a)\bigr), \qquad
+\int_{\mathbb{R}^2} |\tau_{a, b, c}(z)|\,dz = \frac{1}{2}\,\bigl|\mathrm{Im}\bigl(\overline{b - a}(c - a)\bigr)\bigr|.
+\tag{2.5}
+\end{equation}
+
+\begin{proposition}[Dyadic shoelace $L^1$ estimate and uniform continuity of $\mathcal{A}$]
+Let $r > 0$, $\alpha \in (1/2, 1)$, and $f \in \mathcal{H}_{r, \alpha}$ with lift $F(t) = f(\gamma_r(t))$. For each integer $m \ge 0$, let $P^{(m)}$ be the inscribed $2^m$-gon with vertices $v_{m, j} = F(2\pi j / 2^m)$, winding function $w_m(z) = \mathrm{Ind}(P^{(m)} - z)$, and shoelace sum
+\begin{equation}
+\mathcal{S}_m(f) = \frac{1}{2} \sum_{j=0}^{2^m - 1} \mathrm{Im}\bigl(\overline{v_{m, j}}\,v_{m, j+1}\bigr).
+\tag{2.6}
+\end{equation}
+Then $w_m \in L^1(\mathbb{R}^2)$ with $\int_{\mathbb{R}^2} w_m(z)\,dz = \mathcal{S}_m(f)$, $w_0 = 0$ almost everywhere, and for every $m \ge 0$,
+\begin{equation}
+\int_{\mathbb{R}^2} |w_{m+1}(z) - w_m(z)|\,dz \le \frac{1}{2}\,(\pi r)^{2\alpha}\,2^{(1 - 2\alpha)m}.
+\tag{2.7}
+\end{equation}
+Consequently, $w_f, |w_f| \in L^1(\mathbb{R}^2)$, $w_m \to w_f$ in $L^1(\mathbb{R}^2)$ and almost everywhere, and
+\begin{equation}
+|\mathcal{A}(f) - \mathcal{S}_m(f)| \le \frac{(\pi r)^{2\alpha}}{2\bigl(1 - 2^{1 - 2\alpha}\bigr)}\,2^{(1 - 2\alpha)m} \qquad \text{for all } m \ge 0.
+\tag{2.8}
+\end{equation}
+In particular, if $f_n, f \in \mathcal{H}_{r, \alpha}$ and $\sup_{x \in S_r} |f_n(x) - f(x)| \to 0$, then $\mathcal{A}(f_n) \to \mathcal{A}(f)$; and if $F$ is $C^1$, then $\mathcal{A}(f) = \frac{1}{2} \int_0^{2\pi} \mathrm{Im}(\overline{F(t)}\,F'(t))\,dt$.
+
+\end{proposition}
+
+\begin{proof}
+Remove the countable null union $\mathcal{N}$ of all closed segments $[0, v_{m, j}]$, $[v_{m, j}, v_{m, j+1}]$, and $[v_{m, j}, v_{m, j+2}]$ across $m, j \ge 0$. For $z \notin \mathcal{N}$, adding the triangle angle identities for $(0, v_{m, j}, v_{m, j+1})$ over $0 \le j < 2^m$ and using $\mathrm{arg}(u^{-1}) = -\mathrm{arg}(u)$ on $\mathbb{C} \setminus (-\infty, 0]$ telescopes the radial terms and yields $w_m(z) = \sum_{j=0}^{2^m - 1} \tau_{0, v_{m, j}, v_{m, j+1}}(z)$, so (2.5) gives $w_m \in L^1(\mathbb{R}^2)$ and $\int_{\mathbb{R}^2} w_m = \mathcal{S}_m(f)$ (with $w_0 = 0$ since $v_{0, 1} = v_{0, 0}$). Similarly, since $v_{m+1, 2j} = v_{m, j}$, pairing consecutive edges of $P^{(m+1)}$ gives
+\begin{equation}
+w_{m+1}(z) - w_m(z) = \sum_{j=0}^{2^m - 1} \tau_{v_{m+1, 2j},\,v_{m+1, 2j+1},\,v_{m+1, 2j+2}}(z) \qquad \text{for all } z \notin \mathcal{N}.
+\tag{2.9}
+\end{equation}
+Set $u_j = v_{m+1, 2j+1} - v_{m+1, 2j}$ and $\tilde{u}_j = v_{m+1, 2j+2} - v_{m+1, 2j+1}$. Since $2\pi / 2^{m+1} = \pi / 2^m \le \pi$ for every $m \ge 0$, the H\"older bound (2.2) yields $|u_j| \le (\pi r / 2^m)^\alpha$ and $|\tilde{u}_j| \le (\pi r / 2^m)^\alpha$. Using $\mathrm{Im}(\overline{u_j}(u_j + \tilde{u}_j)) = \mathrm{Im}(\overline{u_j}\tilde{u}_j)$, the triangle inequality and (2.5) yield
+\[
+\int_{\mathbb{R}^2} |w_{m+1}(z) - w_m(z)|\,dz \le \frac{1}{2} \sum_{j=0}^{2^m - 1} |u_j|\,|\tilde{u}_j| \le \frac{1}{2}\,2^m \left(\frac{\pi r}{2^m}\right)^{2\alpha} = \frac{1}{2}\,(\pi r)^{2\alpha}\,2^{(1 - 2\alpha)m},
+\]
+proving (2.7). Because $2\alpha > 1$, the ratio $q = 2^{1 - 2\alpha}$ lies in $(0, 1)$, so by monotone convergence the majorant $B(z) = \sum_{k=0}^\infty |w_{k+1}(z) - w_k(z)|$ lies in $L^1(\mathbb{R}^2)$ and dominates $|w_m(z)|$ almost everywhere. For every $z \notin f(S_r)$, compactness of $f(S_r)$ yields $\delta_z = \min_{t \in [0, 2\pi]} |F(t) - z| > 0$; for $m \ge 1$ with $(2\pi r / 2^m)^\alpha < \delta_z$, convexity gives $|P^{(m)}(t) - F(t)| \le (2\pi r / 2^m)^\alpha < |F(t) - z|$ on $[0, 2\pi]$, so Rouche stability implies $w_m(z) = w_f(z)$ for all sufficiently large $m$. Since $|f(S_r)| = 0$ by Lemma 2.1(ii), $w_m \to w_f$ almost everywhere, and Lebesgue dominated convergence yields $w_f, |w_f| \in L^1(\mathbb{R}^2)$, $\mathcal{S}_m(f) \to \mathcal{A}(f)$, and the geometric tail estimate (2.8) via $|\mathcal{S}_{m+K}(f) - \mathcal{S}_m(f)| \le \sum_{k=m}^{m+K-1} \int |w_{k+1} - w_k|$.
+
+If $f_n, f \in \mathcal{H}_{r, \alpha}$ satisfy $\|f_n - f\|_\infty \to 0$, given $\varepsilon > 0$ choose $m$ so that the right-hand side of (2.8) is $< \varepsilon/3$ (this bound is uniform across $\mathcal{H}_{r, \alpha}$), and then choose $N_1$ so that $|\mathcal{S}_m(f_n) - \mathcal{S}_m(f)| < \varepsilon/3$ for all $n \ge N_1$ (as $\mathcal{S}_m$ is a finite sum of vertex products); then $|\mathcal{A}(f_n) - \mathcal{A}(f)| < \varepsilon$. Finally, if $F$ is $C^1$, writing $\mathrm{Im}(\overline{v_{m, j}}\,v_{m, j+1}) = \mathrm{Im}(\overline{F(a_j)}(F(a_{j+1}) - F(a_j))) = \int_{a_j}^{a_{j+1}} \mathrm{Im}(\overline{F(a_j)}\,F'(t))\,dt$ for $a_j = 2\pi j / 2^m$ and applying uniform continuity of $F'$ and $\mathrm{Im}(\overline{F} F')$ on $[0, 2\pi]$ gives $\mathcal{S}_m(f) \to \frac{1}{2} \int_0^{2\pi} \mathrm{Im}(\overline{F(t)}\,F'(t))\,dt$, which equals $\mathcal{A}(f)$. Q.E.D.
+
+\end{proof}
+
+\subsection{\texorpdfstring{Fej\'er}{Fejer} regularization, Parseval--Green identity, and Proof of Theorem 1.1}
+
+\begin{proof}[Proof of Theorem 1.1]
+Let $r > 0$, $\alpha \in (1/2, 1)$, and $f \in \mathcal{H}_{r, \alpha}$ with $2\pi$-periodic continuous lift $F(t) = f(\gamma_r(t))$ and Fourier coefficients $\hat{f}_k$ as in (1.7). For any shift $h \in \mathbb{R}$, the $k$-th Fourier coefficient of $G_h(t) = F(t + h) - F(t) \in L^2([0, 2\pi])$ is $(e^{ikh} - 1)\hat{f}_k$, and $|e^{ikh} - 1|^2 = 4\sin^2(kh/2)$, so Parseval's identity on $\mathbb{R} / 2\pi\mathbb{Z}$ gives
+\begin{equation}
+\sum_{k \in \mathbb{Z}} 4\sin^2\left(\frac{kh}{2}\right) |\hat{f}_k|^2 = \frac{1}{2\pi} \int_0^{2\pi} |F(t + h) - F(t)|^2\,dt.
+\tag{2.10}
+\end{equation}
+For each integer $m \ge 0$, take $h_m = \pi / 2^{m+1} \in (0, \pi]$ and consider the dyadic frequency shell $\Lambda_m = \{k \in \mathbb{Z} : 2^m \le |k| < 2^{m+1}\}$. Whenever $k \in \Lambda_m$, we have $|k| h_m / 2 \in [\pi/4, \pi/2)$, so $4\sin^2(k h_m / 2) \ge 4\sin^2(\pi/4) = 2$. Using (2.2) on the right-hand side of (2.10) yields
+\begin{equation}
+\sum_{k \in \Lambda_m} |k|\,|\hat{f}_k|^2 \le 2^m \sum_{k \in \Lambda_m} 2\,|\hat{f}_k|^2 \le 2^m (r h_m)^{2\alpha} = \left(\frac{\pi r}{2}\right)^{2\alpha} 2^{(1 - 2\alpha)m}.
+\tag{2.11}
+\end{equation}
+Since $\mathbb{Z} \setminus \{0\} = \bigsqcup_{m=0}^\infty \Lambda_m$ and $2^{1 - 2\alpha} < 1$, summing (2.11) over $m \ge 0$ proves $\sum_{k \in \mathbb{Z}} |k|\,|\hat{f}_k|^2 \le (\pi r / 2)^{2\alpha} / (1 - 2^{1 - 2\alpha}) < \infty$.
+
+To establish (1.8), introduce for each integer $N \ge 0$ the Fej\'er kernel and Fej\'er mean
+\begin{equation}
+K_N(u) = \frac{1}{N + 1}\,\Biggl|\sum_{m=0}^N e^{imu}\Biggr|^2 = \sum_{k=-N}^N \left(1 - \frac{|k|}{N + 1}\right) e^{iku},
+\tag{2.12}
+\end{equation}
+\begin{equation}
+(P_N F)(t) = \frac{1}{2\pi} \int_0^{2\pi} K_N(u)\,F(t - u)\,du = \sum_{k=-N}^N \left(1 - \frac{|k|}{N + 1}\right) \hat{f}_k\,e^{ikt}.
+\tag{2.13}
+\end{equation}
+Clearly $K_N(u) \ge 0$, $\frac{1}{2\pi} \int_0^{2\pi} K_N(u)\,du = 1$, and for every $\delta \in (0, \pi/2]$ and $u \in [\delta, 2\pi - \delta]$ the geometric-sum identity $|e^{iu} - 1|\,|\sum_{m=0}^N e^{imu}| = |e^{i(N+1)u} - 1| \le 2$ implies $K_N(u) \le ((N + 1)\sin^2(\delta/2))^{-1}$. Thus each $f_N(\gamma_r(t)) = (P_N F)(t)$ has two crucial properties simultaneously: first, for every $h \in (0, \pi]$,
+\[
+|(P_N F)(t + h) - (P_N F)(t)| \le \frac{1}{2\pi} \int_0^{2\pi} K_N(u)\,|F(t - u + h) - F(t - u)|\,du \le (r h)^\alpha,
+\]
+so $f_N \in \mathcal{H}_{r, \alpha}$ without any loss in the H\"older constant; second, $\sup_{x \in S_r} |f_N(x) - f(x)| \to 0$ as $N \to \infty$, so $\mathcal{A}(f_N) \to \mathcal{A}(f)$ by Proposition 2.2. On the other hand, $P_N F$ is a trigonometric polynomial, so the $C^1$ clause of Proposition 2.2 and orthogonality of $\{e^{ikt}\}_{k \in \mathbb{Z}}$ on $[0, 2\pi]$ yield
+\begin{equation}
+\mathcal{A}(f_N) = \frac{1}{2} \int_0^{2\pi} \mathrm{Im}\bigl(\overline{(P_N F)(t)}\,(P_N F)'(t)\bigr)\,dt = \pi \sum_{k=-N}^N k \left(1 - \frac{|k|}{N + 1}\right)^2 |\hat{f}_k|^2.
+\tag{2.14}
+\end{equation}
+Since $0 \le (1 - |k|/(N + 1))^2 \le 1$ for $|k| \le N$ and $\sum_{k \in \mathbb{Z}} |k|\,|\hat{f}_k|^2 < \infty$, dominated convergence on $\mathbb{Z}$ sends the right-hand side of (2.14) to $\pi \sum_{k \in \mathbb{Z}} k\,|\hat{f}_k|^2$, proving (1.8).
+
+Translation invariance follows from $w_{f + v}(z) = w_f(z - v)$ and translation invariance of Lebesgue measure, and $|\mathcal{A}(f)| \le \mathcal{A}_+(f)$ is the triangle inequality for $w_f \in L^1(\mathbb{R}^2)$. For scaling, the map $f \mapsto T_{r, \alpha} f$ defined by $(T_{r, \alpha} f)(x) = r^\alpha f(r^{-1} x)$ is a bijection from $\mathcal{H}_{1, \alpha}$ onto $\mathcal{H}_{r, \alpha}$ because $d_{S_r}(x, y) = r\,d_{S_1}(r^{-1} x, r^{-1} y)$. Moreover, $w_{T_{r, \alpha} f}(z) = w_f(r^{-\alpha} z)$ for every $z \in \mathbb{R}^2$, so the planar change of variables $z = r^\alpha \zeta$ with Jacobian $(r^\alpha)^2 = r^{2\alpha}$ gives $\mathcal{A}(T_{r, \alpha} f) = r^{2\alpha}\mathcal{A}(f)$ and $\mathcal{A}_+(T_{r, \alpha} f) = r^{2\alpha}\mathcal{A}_+(f)$. Since $\mathcal{H}_{r, \alpha}$ is nonempty (it contains constant maps) and bounded above by (1.8) and (2.11), taking suprema gives $\mathcal{A}_{\max}(r, \alpha) = r^{2\alpha}\mathcal{A}_{\max}(1, \alpha)$. Q.E.D.
+
+We record the localized perturbation consequence of (1.8) used in Section 5.
+
+\end{proof}
+
+\begin{corollary}[Fourier parallelogram perturbation lemma]
+Let $r > 0$, $\alpha \in (1/2, 1)$, $f \in \mathcal{H}_{r, \alpha}$, $\sigma \in \mathbb{R}$, and let $W : \mathbb{R} \to \mathbb{C}$ be a $2\pi$-periodic $C^1$ function. If both loops $g_\pm(\gamma_r(t)) = \sigma f(\gamma_r(t)) \pm W(t)$ belong to $\mathcal{H}_{r, \alpha}$, then there exists $g \in \{g_+, g_-\} \subset \mathcal{H}_{r, \alpha}$ such that
+\begin{equation}
+\mathcal{A}(g) \ge \sigma^2 \mathcal{A}(f) + \frac{1}{2} \int_0^{2\pi} \mathrm{Im}\bigl(\overline{W(t)}\,W'(t)\bigr)\,dt.
+\tag{2.15}
+\end{equation}
+
+\end{corollary}
+
+\begin{proof}
+Choosing $s > 0$ small enough that $s L_W (\pi r)^{1 - \alpha} \le r^\alpha$ (where $L_W = \max_{[0, 2\pi]} |W'|$), the rescaled loop $g_W(\gamma_r(t)) = s W(t)$ belongs to $\mathcal{H}_{r, \alpha}$, so Proposition 2.2 and Theorem 1.1(i) give $s^2 \cdot \frac{1}{2} \int_0^{2\pi} \mathrm{Im}(\overline{W} W') = \mathcal{A}(g_W) = s^2 \pi \sum_{k \in \mathbb{Z}} k\,|\hat{W}_k|^2$ and $\sum_{k \in \mathbb{Z}} |k|\,|\hat{W}_k|^2 < \infty$. Dividing by $s^2 > 0$ and applying (1.8) to $g_+$ and $g_-$ together with $|\sigma \hat{f}_k + \hat{W}_k|^2 + |\sigma \hat{f}_k - \hat{W}_k|^2 = 2\sigma^2 |\hat{f}_k|^2 + 2|\hat{W}_k|^2$ yields $\mathcal{A}(g_+) + \mathcal{A}(g_-) = 2\sigma^2 \mathcal{A}(f) + \int_0^{2\pi} \mathrm{Im}(\overline{W} W')$, so $\max\{\mathcal{A}(g_+), \mathcal{A}(g_-)\}$ satisfies (2.15). Q.E.D.
+
+\end{proof}
+
+\section{Exact Solution and Unimodality of the Circular Subproblem}
+
+\subsection{The chordal quotient and Proof of Theorem 1.2}
+
+Fix $\alpha \in (1/2, 1)$ and define the circular chordal quotient
+\begin{equation}
+q_\alpha(\theta) = \frac{\theta^\alpha}{2\sin(\theta/2)}, \qquad \theta \in (0, \pi].
+\tag{3.1}
+\end{equation}
+Differentiating with respect to $\theta \in (0, \pi)$ gives
+\begin{equation}
+q_\alpha'(\theta) = \frac{\theta^{\alpha - 1}}{2\sin^2(\theta/2)}\,\bigl(\alpha\sin(\theta/2) - (\theta/2)\cos(\theta/2)\bigr)
+= \frac{\theta^{\alpha - 1}\cos(\theta/2)}{2\sin^2(\theta/2)}\,\bigl(\alpha\tan(\theta/2) - \theta/2\bigr).
+\tag{3.2}
+\end{equation}
+Set $\psi_\alpha(u) = \tan u - u / \alpha$ for $u \in (0, \pi/2)$. Since $\psi_\alpha'(u) = \sec^2 u - 1/\alpha = \tan^2 u - (1 - \alpha)/\alpha$, the unique critical point $u_c = \arctan\sqrt{(1 - \alpha)/\alpha} \in (0, \pi/2)$ separates $(0, u_c)$, where $\psi_\alpha' < 0$, from $(u_c, \pi/2)$, where $\psi_\alpha' > 0$. Because $\lim_{u \to 0^+} \psi_\alpha(u) = 0$ and $\lim_{u \to (\pi/2)^-} \psi_\alpha(u) = +\infty$, we have $\psi_\alpha(u) < 0$ on $(0, u_c]$ and $\psi_\alpha$ crosses zero at a unique point $u_*(\alpha) \in (u_c, \pi/2)$, with $\psi_\alpha(u) < 0$ on $(0, u_*(\alpha))$ and $\psi_\alpha(u) > 0$ on $(u_*(\alpha), \pi/2)$. Setting $\theta_*(\alpha) = 2 u_*(\alpha) \in (0, \pi)$, the derivative formula (3.2) implies that $q_\alpha$ is strictly decreasing on $(0, \theta_*(\alpha)]$ and strictly increasing on $[\theta_*(\alpha), \pi]$ (by continuity at $\theta = \pi$). Hence $\theta_*(\alpha)$ is the unique strict global minimizer of $q_\alpha$ on $(0, \pi]$, and $R_*(\alpha) = q_\alpha(\theta_*(\alpha)) > 0$, proving Theorem 1.2(i).
+
+To handle arbitrary non-uniform maps into a circle, we need a sharp pigeonhole lemma for quasi-periodic lifts.
+
+\begin{lemma}[Angular increment lower bound and constant-speed rigidity]
+Let $\varphi : \mathbb{R} \to \mathbb{R}$ be continuous and satisfy $\varphi(t + 2\pi) = \varphi(t) + 2\pi m$ for all $t \in \mathbb{R}$, where $m \in \mathbb{Z} \setminus \{0\}$.
+
+(i) For every $h \in (0, 2\pi)$, the continuous $2\pi$-periodic difference $\Delta_h(t) = \varphi(t + h) - \varphi(t)$ takes the mean value $m h$ at some point $t_0 \in \mathbb{R}$.
+
+(ii) Suppose $|m| = 1$ and there exists $\theta_* \in (0, \pi)$ such that $\sin(|\Delta_{\theta_*}(t)| / 2) \le \sin(\theta_* / 2)$ for all $t \in \mathbb{R}$. Then in fact $\Delta_{\theta_*}(t) = m\theta_*$ for all $t \in \mathbb{R}$. If in addition $|\sin(\Delta_\theta(t)/2)| \le (\theta / \theta_*)^\alpha \sin(\theta_*/2)$ for all $t \in \mathbb{R}$ and all $\theta \in (0, \pi]$ (where $\theta_*/2 = \alpha\tan(\theta_*/2)$), then $\varphi(t) = m t + \varphi(0)$ for all $t \in \mathbb{R}$.
+
+\end{lemma}
+
+\begin{proof}
+(i) Observe that $\Delta_h(t + 2\pi) = \Delta_h(t)$ and
+\begin{equation}
+\frac{1}{2\pi} \int_0^{2\pi} \Delta_h(t)\,dt = \frac{1}{2\pi}\left(\int_{2\pi}^{2\pi + h} \varphi(s)\,ds - \int_0^h \varphi(s)\,ds\right) = \frac{1}{2\pi} \int_0^h 2\pi m\,ds = m h.
+\tag{3.3}
+\end{equation}
+By continuity and the intermediate value theorem on $[0, 2\pi]$, there exist $t_-, t_+$ with $\Delta_h(t_-) \le m h \le \Delta_h(t_+)$, hence $t_0$ with $\Delta_h(t_0) = m h$.
+
+(ii) Replace $\varphi$ by $m\varphi$ so that without loss of generality $m = 1$. Suppose first that $|\sin(\Delta_\theta(t)/2)| \le q_\alpha(\theta_*)/q_\alpha(\theta) \cdot \sin(\theta_*/2) = \theta^\alpha / (2 R_*(\alpha))$ for all $t \in \mathbb{R}$ and $\theta \in (0, \pi]$. Since $\Delta_0(t) = 0$ and $\theta^\alpha / (2 R_*(\alpha)) \le \pi^\alpha / (2 R_*(\alpha))$ with $q_\alpha(\theta) \ge q_\alpha(\theta_*)$ forcing $\theta^\alpha / (2 R_*(\alpha)) = \sin(\theta/2)\,q_\alpha(\theta)/q_\alpha(\theta_*)$, at $\theta = \theta_*$ we have $|\sin(\Delta_{\theta_*}(t)/2)| \le \sin(\theta_*/2) < 1$. Hence the connected image $\Delta_{\theta_*}(\mathbb{R})$ cannot cross $\pi$ or $-\pi$, and since it contains $\theta_* \in (0, \pi)$ by (i), it lies in $(-\pi, \pi)$; monotonicity of $\sin$ on $[0, \pi/2]$ then implies $\Delta_{\theta_*}(t) \le \theta_*$ for all $t \in \mathbb{R}$. Since $\frac{1}{2\pi} \int_0^{2\pi} (\theta_* - \Delta_{\theta_*}(t))\,dt = 0$ and the integrand is continuous and nonnegative, $\Delta_{\theta_*}(t) = \theta_*$ identically.
+
+Next, fix any $t \in \mathbb{R}$ and perturb $\theta$ around $\theta_*$: for $\theta \in (0, \pi)$ sufficiently close to $\theta_*$, $\Delta_\theta(t) \in (0, \pi)$, so $\sin(\Delta_\theta(t)/2) \le \theta^\alpha / (2 R_*(\alpha))$, whence $\Delta_\theta(t) \le 2\arcsin(\theta^\alpha / (2 R_*(\alpha)))$. The smooth function $b(\theta) = 2\arcsin(\theta^\alpha / (2 R_*(\alpha)))$ satisfies $b(\theta_*) = \theta_*$ and, by the critical equation $\alpha\tan(\theta_*/2) = \theta_*/2$,
+\begin{equation}
+b'(\theta_*) = \frac{2}{\cos(\theta_*/2)} \cdot \frac{\alpha\theta_*^{\alpha - 1}}{2 R_*(\alpha)} = \frac{2\alpha\sin(\theta_*/2)}{\theta_*\cos(\theta_*/2)} = 1.
+\tag{3.4}
+\end{equation}
+Thus for all small $\eta > 0$, $\varphi(t + \theta_* + \eta) - \varphi(t) \le b(\theta_* + \eta) = \theta_* + \eta + o(\eta)$ and $\varphi(t + \theta_* - \eta) - \varphi(t) \le b(\theta_* - \eta) = \theta_* - \eta + o(\eta)$. Subtracting $\varphi(t + \theta_*) - \varphi(t) = \theta_*$ gives $\varphi(t + \theta_* + \eta) - \varphi(t + \theta_*) \le \eta + o(\eta)$ and $\varphi(t + \theta_*) - \varphi(t + \theta_* - \eta) \ge \eta - o(\eta)$. Since $t \in \mathbb{R}$ is arbitrary, setting $s = t + \theta_*$ yields $\lim_{\eta \to 0} (\varphi(s + \eta) - \varphi(s))/\eta = 1$ for every $s \in \mathbb{R}$, so $\varphi'(s) = 1$ everywhere and $\varphi(t) = t + \varphi(0)$. Q.E.D.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.2(ii)--(iii)]
+By the scaling bijection $T_{r, \alpha}$ of Section 2.3 (which preserves circle containment, uniform circularity, and the ratio $\mathcal{A}(g) / r^{2\alpha}$ and $\mathcal{A}_+(g) / r^{2\alpha}$), it suffices to take $r = 1$.
+
+For (ii), if $f(\gamma_1(t)) = c + R_*(\alpha)(\cos(t + \varphi_0), \sin(t + \varphi_0))$, then $|f(\gamma_1(t)) - f(\gamma_1(s))| = 2 R_*(\alpha)\sin(\delta(t, s)/2) \le \delta(t, s)^\alpha$ for all $t, s \in \mathbb{R}$ by definition (1.9) of $R_*(\alpha)$ (trivially when $\delta(t, s) = 0$). Thus $f \in \mathcal{H}_{1, \alpha}$, its image is the circle $\{p : |p - c| = R_*(\alpha)\}$, and $w_f(z) = 1$ for $|z - c| < R_*(\alpha)$ while $w_f(z) = 0$ for $|z - c| > R_*(\alpha)$ (by homotopy to $c$ inside the disk and the open half-plane criterion outside), giving $\mathcal{A}(f) = \mathcal{A}_+(f) = \pi R_*(\alpha)^2$.
+
+For (iii), let $g \in \mathcal{H}_{1, \alpha}$ satisfy $g(S_1) \subseteq \{p \in \mathbb{R}^2 : |p - c| = R\}$ with $R \ge 0$. If $R = 0$, then $g \equiv c$ and $\mathcal{A}(g) = \mathcal{A}_+(g) = 0 < \pi R_*(\alpha)^2$. Assume $R > 0$. Since $g$ is continuous (Lemma 2.1(i)), lifting $t \mapsto (g(\gamma_1(t)) - c)/R \in S_1$ produces a continuous $\varphi : \mathbb{R} \to \mathbb{R}$ and a degree $m \in \mathbb{Z}$ such that $\varphi(t + 2\pi) = \varphi(t) + 2\pi m$ and $g(\gamma_1(t)) = c + R(\cos\varphi(t), \sin\varphi(t))$. Then $w_g(z) = m$ on $B(c, R)$ and $w_g(z) = 0$ on $\mathbb{R}^2 \setminus \overline{B}(c, R)$, and since $|\partial B(c, R)| = 0$ we obtain
+\begin{equation}
+\mathcal{A}(g) = m\pi R^2, \qquad \mathcal{A}_+(g) = |m|\,\pi R^2.
+\tag{3.5}
+\end{equation}
+If $m = 0$, then $\mathcal{A}(g) = \mathcal{A}_+(g) = 0 < \pi R_*(\alpha)^2$. If $m \ne 0$, set $h = \theta_*(\alpha) / |m| \in (0, \pi]$. By Lemma 3.1(i), there exists $t_0 \in \mathbb{R}$ with $\varphi(t_0 + h) - \varphi(t_0) = m h$, so $|\varphi(t_0 + h) - \varphi(t_0)| = \theta_*(\alpha)$. The H\"older condition (2.2) at $(t_0, h)$ gives
+\begin{equation}
+2 R \sin\bigl(\theta_*(\alpha)/2\bigr) = |g(\gamma_1(t_0 + h)) - g(\gamma_1(t_0))| \le h^\alpha = |m|^{-\alpha} \theta_*(\alpha)^\alpha,
+\tag{3.6}
+\end{equation}
+whence $R \le |m|^{-\alpha} R_*(\alpha)$ and therefore by (3.5),
+\begin{equation}
+\mathcal{A}(g) \le \mathcal{A}_+(g) = |m|\,\pi R^2 \le |m|^{1 - 2\alpha}\,\pi R_*(\alpha)^2 \le \pi R_*(\alpha)^2,
+\tag{3.7}
+\end{equation}
+since $1 - 2\alpha < 0$ and $|m| \ge 1$. Moreover, if $\mathcal{A}(g) = \pi R_*(\alpha)^2$, then $m > 0$ (as $\pi R_*(\alpha)^2 > 0$) and $|m|^{1 - 2\alpha} = 1$ forces $m = 1$, which in turn forces $R = R_*(\alpha)$. Then for every $t \in \mathbb{R}$ and $\theta \in (0, \pi]$, $2 R_*(\alpha)|\sin((\varphi(t + \theta) - \varphi(t))/2)| = |g(\gamma_1(t + \theta)) - g(\gamma_1(t))| \le \theta^\alpha$, so Lemma 3.1(ii) gives $\varphi(t) = t + \varphi(0)$ identically, meaning that $g$ is a positively oriented constant-speed circle of radius $R_*(\alpha)$. Q.E.D.
+
+\end{proof}
+
+\subsection{Strict unimodality and Proof of Theorem 1.3}
+
+\begin{proof}[Proof of Theorem 1.3]
+(i) At $u = 1/2 \in (0, \pi/2)$ (so $\theta = 1 \in (0, \pi)$), we have $\alpha_0 = \frac{1}{2}\cot(1/2)$. By the elementary bounds $\sin(1/2) < 1/2$ and $\tan(1/2) \in (1/2, 1)$ (as $1/2 \in (0, \pi/4)$ and $\tan$ is strictly convex on $(0, \pi/2)$ with $\tan'(0) = 1$, giving $\frac{1}{2}\cot(1/2) = (2\tan(1/2))^{-1} \in (1/2, 1)$), we obtain $\alpha_0 \in (1/2, 1)$ and $1/2 = \alpha_0\tan(1/2)$. By uniqueness in Theorem~1.2(i), $\theta_*(\alpha_0) = 1$, whence $R_*(\alpha_0) = 1^{\alpha_0} / (2\sin(1/2)) = 1 / (2\sin(1/2)) > 1$ and $\pi R_*(\alpha_0)^2 = \pi / (4\sin^2(1/2)) > \pi$.
+
+(ii) First observe that $\alpha \mapsto \theta_*(\alpha)$ is strictly decreasing on $(1/2, 1)$: if $1/2 < \alpha_1 < \alpha_2 < 1$, then at $u_2 = \theta_*(\alpha_2)/2$ we have $\tan u_2 = u_2 / \alpha_2 < u_2 / \alpha_1$, so $\psi_{\alpha_1}(u_2) < 0$, which places $u_2 < u_*(\alpha_1)$ and hence $\theta_*(\alpha_2) < \theta_*(\alpha_1)$. In particular, $\theta_*(\alpha) > 1$ for all $\alpha \in (1/2, \alpha_0)$ and $\theta_*(\alpha) < 1$ for all $\alpha \in (\alpha_0, 1)$. Now take $1/2 < \alpha_1 < \alpha_2 \le \alpha_0$: then $\theta_*(\alpha_2) \ge 1$, and if $\alpha_2 < \alpha_0$ then $\theta_*(\alpha_2) > 1$, giving
+\begin{equation}
+R_*(\alpha_1) = \inf_{\theta \in (0, \pi]} q_{\alpha_1}(\theta) \le q_{\alpha_1}\bigl(\theta_*(\alpha_2)\bigr) = \theta_*(\alpha_2)^{\alpha_1 - \alpha_2} q_{\alpha_2}\bigl(\theta_*(\alpha_2)\bigr) < R_*(\alpha_2)
+\tag{3.8}
+\end{equation}
+because $\theta_*(\alpha_2) > 1$ and $\alpha_1 - \alpha_2 < 0$; if $\alpha_2 = \alpha_0$, then $\theta_*(\alpha_0) = 1 \ne \theta_*(\alpha_1)$, so by the strict uniqueness of $\theta_*(\alpha_1)$ in Theorem 1.2(i), $R_*(\alpha_1) < q_{\alpha_1}(1) = 1 / (2\sin(1/2)) = R_*(\alpha_0)$. Symmetrically, if $\alpha_0 \le \alpha_1 < \alpha_2 < 1$, then $\theta_*(\alpha_1) \le 1$: when $\alpha_0 < \alpha_1$ we have $\theta_*(\alpha_1) \in (0, 1)$, so $R_*(\alpha_2) \le q_{\alpha_2}(\theta_*(\alpha_1)) = \theta_*(\alpha_1)^{\alpha_2 - \alpha_1} R_*(\alpha_1) < R_*(\alpha_1)$; when $\alpha_1 = \alpha_0$, we have $\theta_*(\alpha_2) \ne 1$, so $R_*(\alpha_2) < q_{\alpha_2}(1) = R_*(\alpha_0)$. Note that this envelope comparison establishes strict unimodality on $(1/2, 1)$ purely algebraically, without even needing to differentiate $\theta_*(\alpha)$.
+
+(iii) At $\alpha = \pi/4 \in (1/2, 1)$, $\tan(\pi/4) = 1$ gives $(\pi/2)/2 = (\pi/4)\tan(\pi/4)$, so $\theta_*(\pi/4) = \pi/2$ and $R_*(\pi/4) = (\pi/2)^{\pi/4} / (2\sin(\pi/4)) = (\pi/2)^{\pi/4} / \sqrt{2} > 1$ (since $\ln(\pi/2) > 0.4515$ gives $\pi\ln(\pi/2) > 1.418 > \ln 4 \approx 1.386$, so $(\pi/2)^\pi > 4 = (\sqrt{2})^4$). Finally, as $\alpha \to 1^-$, for every $\alpha \in (\alpha_0, 1)$ we have $\theta_*(\alpha) \in (0, 1)$ and $\sin(\theta/2) < \theta/2$, giving the lower bound $R_*(\alpha) = \inf_{\theta \in (0, \pi]} q_\alpha(\theta) \ge \lim_{\theta \to 0^+} q_1(\theta) = 1$ (indeed $R_*(\alpha) > q_\alpha(\theta)$ cannot dip below $1$: for any $\alpha \in (\alpha_0, 1)$ and any $\delta \in (0, 1)$, $R_*(\alpha) \le q_\alpha(\delta) \to \delta / (2\sin(\delta/2))$ as $\alpha \to 1^-$, while $\theta_*(\alpha) \in (0, 1)$ satisfies $R_*(\alpha) = \theta_*(\alpha)^{\alpha - 1} \cdot (\theta_*(\alpha) / (2\sin(\theta_*(\alpha)/2))) > 1 \cdot 1 = 1$). Sending $\alpha \to 1^-$ and then $\delta \to 0^+$ (where $\delta / (2\sin(\delta/2)) \to 1$) proves $\lim_{\alpha \to 1^-} R_*(\alpha) = 1$ and $\lim_{\alpha \to 1^-} \pi R_*(\alpha)^2 = \pi$. Q.E.D.
+
+\end{proof}
+
+\section{Epicyclic Perturbations and Non-Optimality of Circles}
+
+\begin{proof}[Proof of Theorems 1.4 and 1.5]
+By the $r^{2\alpha}$ scaling bijection $T_{r, \alpha}$ of Section 2.3, it suffices to prove Theorem 1.4 at $r = 1$. Fix $\alpha \in (1/2, 1)$ and abbreviate $R_* = R_*(\alpha) > 0$ and $\theta_* = \theta_*(\alpha) \in (0, \pi)$. For an integer frequency $m \ge 2$, a damping factor $\sigma \in (0, 1)$, and an amplitude $\varepsilon > 0$ to be specified below, define the smooth $2\pi$-periodic complex loop
+\begin{equation}
+F_m(t) = \sigma R_* e^{it} + \varepsilon e^{imt}, \qquad t \in \mathbb{R},
+\tag{4.1}
+\end{equation}
+and let $f_m \in C(S_1; \mathbb{R}^2)$ be given by $f_m(\gamma_1(t)) = F_m(t)$.
+
+\emph{Step 1: Admissibility criterion.} For every $t \in \mathbb{R}$ and every $h \in (0, \pi]$, the triangle inequality and $|e^{ikh} - 1| = 2|\sin(kh/2)|$ give
+\begin{equation}
+|F_m(t + h) - F_m(t)| \le 2\sigma R_* \sin(h/2) + 2\varepsilon\,|\sin(mh/2)|.
+\tag{4.2}
+\end{equation}
+Set $\eta_0 = \min\bigl\{1/2,\,(2 R_* + 1)^{-1/(1 - \alpha)}\bigr\} \in (0, 1/2]$. For every $h \in (0, \eta_0]$, we have $R_* h^{1 - \alpha} \le R_* \eta_0^{1 - \alpha} \le 1/2$, so using $\sin(h/2) \le h/2$ and $\sigma < 1$ yields the uniform short-range slack
+\begin{equation}
+h^\alpha - 2\sigma R_* \sin(h/2) \ge h^\alpha - R_* h = h^\alpha\bigl(1 - R_* h^{1 - \alpha}\bigr) \ge \frac{1}{2}\,h^\alpha.
+\tag{4.3}
+\end{equation}
+Choose
+\begin{equation}
+\sigma = 1 - \frac{2\varepsilon}{\eta_0^\alpha}, \qquad \varepsilon = \frac{1}{4}\,m^{-\alpha},
+\tag{4.4}
+\end{equation}
+and require $m$ large enough that $m^{-1} \le \eta_0$ and $2\varepsilon / \eta_0^\alpha < 1/2$ (so $\sigma \in (1/2, 1)$). We verify $2\sigma R_*\sin(h/2) + 2\varepsilon|\sin(mh/2)| \le h^\alpha$ on all of $(0, \pi]$ by splitting into three intervals:
+
+1. \emph{Microscopic scale $h \in (0, m^{-1}]$.} Here $h \le m^{-1} \le \eta_0$, so (4.3) applies, and $|\sin(mh/2)| \le mh/2$ together with $(mh)^{1 - \alpha} \le 1$ gives
+\begin{equation}
+2\varepsilon\,|\sin(mh/2)| \le \varepsilon m h = \frac{1}{4}\,(mh)^{1 - \alpha}\,h^\alpha \le \frac{1}{4}\,h^\alpha < \frac{1}{2}\,h^\alpha \le h^\alpha - 2\sigma R_*\sin(h/2).
+\tag{4.5}
+\end{equation}
+
+2. \emph{Mesoscopic scale $h \in (m^{-1}, \eta_0]$.} Here (4.3) still applies, and $|\sin(mh/2)| \le 1$ together with $m^{-\alpha} < h^\alpha$ gives
+\begin{equation}
+2\varepsilon\,|\sin(mh/2)| \le 2\varepsilon = \frac{1}{2}\,m^{-\alpha} < \frac{1}{2}\,h^\alpha \le h^\alpha - 2\sigma R_*\sin(h/2).
+\tag{4.6}
+\end{equation}
+
+3. \emph{Macroscopic scale $h \in (\eta_0, \pi]$.} Since $2 R_*\sin(h/2) \le h^\alpha$ everywhere on $(0, \pi]$ by definition (1.9) and $h^\alpha > \eta_0^\alpha$, our choice of $\sigma$ in (4.4) gives
+\begin{equation}
+2\sigma R_*\sin(h/2) + 2\varepsilon\,|\sin(mh/2)| \le \sigma h^\alpha + 2\varepsilon = h^\alpha - (1 - \sigma) h^\alpha + 2\varepsilon \le h^\alpha - (1 - \sigma)\eta_0^\alpha + 2\varepsilon = h^\alpha.
+\tag{4.7}
+\end{equation}
+
+Combining (4.2) and (4.5)--(4.7), and applying (2.2), we conclude that $f_m \in \mathcal{H}_{1, \alpha}$ for every sufficiently large integer $m \ge 2$.
+
+\emph{Step 2: Strict area improvement.} The loop $F_m$ is smooth with $F_m'(t) = i\sigma R_* e^{it} + i m\varepsilon e^{imt}$, so either Proposition 2.2 or Theorem 1.1(i) (whose nonzero Fourier coefficients are $\widehat{(f_m)}_1 = \sigma R_*$ and $\widehat{(f_m)}_m = \varepsilon$) yields
+\begin{equation}
+\mathcal{A}(f_m) = \pi\bigl(\sigma^2 R_*^2 + m\varepsilon^2\bigr).
+\tag{4.8}
+\end{equation}
+Since $\sigma^2 = (1 - 2\varepsilon/\eta_0^\alpha)^2 > 1 - 4\varepsilon/\eta_0^\alpha$, substituting $\varepsilon = \frac{1}{4} m^{-\alpha}$ gives
+\begin{equation}
+\frac{\mathcal{A}(f_m) - \pi R_*^2}{\pi} > m\varepsilon^2 - \frac{4 R_*^2}{\eta_0^\alpha}\,\varepsilon = \varepsilon\left(\frac{1}{4}\,m^{1 - \alpha} - \frac{4 R_*^2}{\eta_0^\alpha}\right).
+\tag{4.9}
+\end{equation}
+Because $\alpha < 1$, we have $1 - \alpha > 0$, so $m^{1 - \alpha} \to +\infty$ as $m \to \infty$. Choosing $m \ge 2$ large enough that $m^{-1} \le \eta_0$, $2\varepsilon/\eta_0^\alpha < 1/2$, and $\frac{1}{4} m^{1 - \alpha} > 4 R_*^2 / \eta_0^\alpha$ yields $f_m \in \mathcal{H}_{1, \alpha}$ and $\pi R_*^2 < \mathcal{A}(f_m) \le \mathcal{A}_+(f_m)$. Combining with Theorem 1.2(iii) gives $\mathcal{A}(g) \le \mathcal{A}_+(g) \le \pi R_*^2 < \mathcal{A}(f_m) \le \mathcal{A}_+(f_m)$ for every $g \in \mathcal{H}_{1, \alpha}$ mapping into a circle, completing the proof of Theorem 1.4.
+
+Theorem 1.5 is immediate from Theorem 1.4: at any $(r, \alpha) \in (0, \infty) \times (1/2, 1)$ (for instance $(r, \alpha) = (1, 3/4)$), any $g \in \mathcal{H}_{r, \alpha}$ mapping $S_r$ onto a circle maps into that circle and therefore satisfies $\mathcal{A}(g) < \mathcal{A}(f)$ for the curve $f \in \mathcal{H}_{r, \alpha}$ of Theorem 1.4. Q.E.D.
+
+\end{proof}
+
+\section{Sharp Bounds, Existence, Nowhere-Smooth Regularity, and Forced Self-Intersection}
+
+\subsection{Sharp integrated-shift spectral inequality, compactness, and endpoint limits}
+
+\begin{proof}[Proof of Theorem 1.6]
+By Theorem 1.1(ii), it suffices to take $r = 1$ (since $R_*(\alpha)$, $I_0$, and all asymptotic constants rescale by $r^{2\alpha}$, with $\lim_{\alpha \to 1^-} r^{2\alpha} = r^2$ and $\lim_{\alpha \to (1/2)^+} r^{2\alpha} = r$).
+
+\emph{Step 1: Universal spectral upper bound.} Let $\alpha \in (1/2, 1)$ and $f \in \mathcal{H}_{1, \alpha}$. First note that $I_0 = \int_0^{\pi/2} (\sin u / u)^2\,du > 0$, as the continuous extension of $(\sin u / u)^2$ on $[0, \pi/2]$ is strictly positive everywhere. Combining (2.10) with (2.2) gives, for every $h \in (0, \pi]$ and every finite integer cutoff $K \ge 1$,
+\begin{equation}
+\sum_{k=1}^K \frac{4\sin^2(kh/2)}{h^2}\,|\hat{f}_k|^2 \le h^{2\alpha - 2}.
+\tag{5.1}
+\end{equation}
+For any $\delta \in (0, \pi)$, integrate (5.1) over $h \in [\delta, \pi]$. On the right, since $2\alpha - 1 > 0$, we obtain $(\pi^{2\alpha - 1} - \delta^{2\alpha - 1}) / (2\alpha - 1) \le \pi^{2\alpha - 1} / (2\alpha - 1)$. On the left, substituting $u = kh/2$ for each $k \ge 1$ yields
+\begin{equation}
+\int_\delta^\pi \frac{4\sin^2(kh/2)}{h^2}\,dh = 2k \int_{k\delta/2}^{k\pi/2} \left(\frac{\sin u}{u}\right)^2 du.
+\tag{5.2}
+\end{equation}
+Letting $\delta \to 0^+$ yields $\sum_{k=1}^K 2k\,|\hat{f}_k|^2 \int_0^{k\pi/2} (\sin u / u)^2\,du \le \pi^{2\alpha - 1} / (2\alpha - 1)$. Since $(\sin u / u)^2 \ge 0$ and $k\pi/2 \ge \pi/2$ for every integer $k \ge 1$, each integral is at least $I_0$, so
+\begin{equation}
+\sum_{k=1}^K k\,|\hat{f}_k|^2 \le \frac{\pi^{2\alpha - 1}}{2 I_0 (2\alpha - 1)}.
+\tag{5.3}
+\end{equation}
+Sending $K \to \infty$, dropping the nonpositive negative-frequency terms $k\,|\hat{f}_k|^2 \le 0$ ($k \le 0$) in the Parseval--Green formula (1.8), and multiplying by $\pi$ yields $\mathcal{A}(f) \le \pi^{2\alpha} / (2 I_0 (2\alpha - 1))$. Taking the supremum over $f \in \mathcal{H}_{1, \alpha}$ and combining with Theorem 1.4 gives (1.14).
+
+\emph{Step 2: Existence of global maximizers.} Fix $\alpha \in (1/2, 1)$ and pick a maximizing sequence $f_n \in \mathcal{H}_{1, \alpha}$ with $\mathcal{A}(f_n) \to \mathcal{A}_{\max}(1, \alpha)$. Choosing a basepoint $x_0 = (1, 0) \in S_1$ and replacing $f_n$ by $\tilde{f}_n(x) = f_n(x) - f_n(x_0)$ preserves both $\tilde{f}_n \in \mathcal{H}_{1, \alpha}$ and $\mathcal{A}(\tilde{f}_n) = \mathcal{A}(f_n)$ (Theorem 1.1(i)). Now $\tilde{f}_n(x_0) = 0$, so $|\tilde{f}_n(x)| \le \pi^\alpha$ for all $x \in S_1$ and $n \ge 0$, and the sequence $\{\tilde{f}_n\}$ is uniformly equicontinuous on the compact metric space $S_1$ by $|\tilde{f}_n(x) - \tilde{f}_n(y)| \le ((\pi/2)|x - y|)^\alpha$. By the Arzel\`a--Ascoli theorem, a subsequence $\tilde{f}_{n_j}$ converges uniformly on $S_1$ to a continuous map $f_* : S_1 \to \mathbb{R}^2$. Passing to the pointwise limit in $|\tilde{f}_{n_j}(x) - \tilde{f}_{n_j}(y)| \le d(x, y)^\alpha$ yields $f_* \in \mathcal{H}_{1, \alpha}$, and uniform continuity of $\mathcal{A}$ on $\mathcal{H}_{1, \alpha}$ (Proposition 2.2) gives $\mathcal{A}(f_*) = \lim_{j \to \infty} \mathcal{A}(\tilde{f}_{n_j}) = \mathcal{A}_{\max}(1, \alpha)$.
+
+\emph{Step 3: Sharp upper asymptotic at $\alpha \to (1/2)^+$ and exact limit at $\alpha \to 1^-$.} Both endpoint limits flow from refining (5.2) with the full Dirichlet integral
+\begin{equation}
+\int_0^\infty \left(\frac{\sin u}{u}\right)^2 du = \frac{\pi}{2}.
+\tag{5.4}
+\end{equation}
+For any frequency threshold $N \ge 1$ and any $f \in \mathcal{H}_{1, \alpha}$, each $k \ge N$ obeys the lower bound $\int_0^{k\pi/2} (\sin u / u)^2\,du \ge J_N = \int_0^{N\pi/2} (\sin u / u)^2\,du$, where $J_N \to \pi/2$ as $N \to \infty$ (since $\int_{N\pi/2}^\infty u^{-2}\,du = 2/(N\pi) \to 0$). Meanwhile, choosing $h = \pi$ in (2.10) bounds every individual mode $1 \le k < N$ uniformly: integrating (2.10) over $h \in [0, 2\pi]$ gives $\sum_{k \ne 0} 2\,|\hat{f}_k|^2 \le \pi^{2\alpha}$, so $\sum_{k=1}^{N-1} k\,|\hat{f}_k|^2 \le \frac{1}{2} N \pi^{2\alpha}$. Together with (5.2),
+\begin{equation}
+\mathcal{A}(f) \le \frac{\pi}{2}\,N\pi^{2\alpha} + \frac{\pi^{2\alpha}}{2 J_N (2\alpha - 1)}.
+\tag{5.5}
+\end{equation}
+Multiplying (5.5) by $(2\alpha - 1)$, taking the supremum over $f \in \mathcal{H}_{1, \alpha}$, and letting $\alpha \to (1/2)^+$ yields $\limsup_{\alpha \to (1/2)^+} (2\alpha - 1)\mathcal{A}_{\max}(1, \alpha) \le \pi / (2 J_N)$ for every $N \ge 1$; letting $N \to \infty$ and using $J_N \to \pi/2$ yields $\limsup_{\alpha \to (1/2)^+} (2\alpha - 1)\mathcal{A}_{\max}(1, \alpha) \le 1$.
+
+For the Lipschitz limit $\alpha \to 1^-$, on one hand $\mathcal{A}_{\max}(1, \alpha) > \pi R_*(\alpha)^2 \to \pi$ by Theorems 1.3(iii) and 1.4. On the other hand, fix any integer frequency cutoff $K \ge 1$ and any small shift $\eta \in (0, \pi / K)$, and split $\sum_{k=1}^\infty k\,|\hat{f}_k|^2$ into $1 \le k \le K$ and $k \ge K + 1$. For $1 \le k \le K$, evaluating (2.10) at $h = \eta$, dividing by $\eta^2$, and using concavity of $(\sin u) / u$ (decreasing on $(0, \pi/2]$) together with $k \le k^2$ yields
+\begin{equation}
+\left(\frac{\sin(K\eta/2)}{K\eta/2}\right)^2 \sum_{k=1}^K k\,|\hat{f}_k|^2 \le \sum_{k=1}^K \frac{4\sin^2(k\eta/2)}{\eta^2}\,|\hat{f}_k|^2 \le \eta^{2\alpha - 2}.
+\tag{5.6}
+\end{equation}
+For $k \ge K + 1$, set $\delta_K = \pi / (K + 1) \in (0, \pi]$ and integrate (5.1) over $h \in (0, \delta_K]$: since $k\delta_K / 2 \ge \pi/2$ for every $k \ge K + 1$, the substitution $u = kh/2$ yields
+\begin{equation}
+\sum_{k = K + 1}^\infty k\,|\hat{f}_k|^2 \le \frac{\delta_K^{2\alpha - 1}}{2 I_0 (2\alpha - 1)} = \frac{1}{2 I_0 (2\alpha - 1)}\left(\frac{\pi}{K + 1}\right)^{2\alpha - 1}.
+\tag{5.7}
+\end{equation}
+Adding (5.6) and (5.7) in (1.8) gives, for every $K \ge 1$, every $\eta \in (0, \pi/K)$, and every $\alpha \in (1/2, 1)$,
+\begin{equation}
+\frac{\mathcal{A}_{\max}(1, \alpha)}{\pi} \le \left(\frac{K\eta/2}{\sin(K\eta/2)}\right)^2 \eta^{2\alpha - 2} + \frac{1}{2 I_0 (2\alpha - 1)}\left(\frac{\pi}{K + 1}\right)^{2\alpha - 1}.
+\tag{5.8}
+\end{equation}
+Given $\varepsilon > 0$, first choose $K \ge 1$ with $\pi / (2 I_0 (K + 1)) < \varepsilon / 4$, then choose $\eta \in (0, \pi/K)$ with $((K\eta/2)/\sin(K\eta/2))^2 < 1 + \varepsilon / 4$, and finally let $\alpha \to 1^-$ (where $\eta^{2\alpha - 2} \to 1$, $2\alpha - 1 \to 1$, and $(\pi/(K+1))^{2\alpha - 1} \to \pi/(K+1)$) to obtain $\limsup_{\alpha \to 1^-} \mathcal{A}_{\max}(1, \alpha) / \pi \le 1 + \varepsilon/2$. As $\varepsilon > 0$ is arbitrary, $\lim_{\alpha \to 1^-} \mathcal{A}_{\max}(1, \alpha) = \pi$, proving (1.15). Notice how (5.6) recovers the spectral mechanism of Hurwitz \cite{Hur02}: every mode $k \ge 2$ incurs a quadratic penalty $k^2$ against only linear weight $k$ in (1.8).
+
+\emph{Step 4: Explicit lacunary Weierstrass lower bound as $\alpha \to (1/2)^+$.} Fix the integer lacunarity base $b = 100$ and the explicit rational normalization constant $C_0 = 923/600$. For each $\alpha \in (1/2, 1)$ and each truncation order $N \ge 1$, define the trigonometric polynomial
+\begin{equation}
+W_{N, \alpha}(t) = \frac{1}{C_0} \sum_{j=0}^{N-1} b^{-\alpha j}\,e^{i b^j t}, \qquad t \in \mathbb{R}.
+\tag{5.9}
+\end{equation}
+For every $t \in \mathbb{R}$ and $h \in (0, \pi]$, $|W_{N, \alpha}(t + h) - W_{N, \alpha}(t)| \le C_0^{-1} \sum_{j=0}^{N-1} b^{-\alpha j} \cdot 2|\sin(b^j h / 2)|$. At the critical exponent $\alpha = 1/2$, select for each $h \in (0, \pi]$ the unique integer $J$ such that $u = b^J h \in (1/100, 1]$ (with $J = -1$ when $h \in (1, \pi]$, where $u = h/100 \in (1/100, \pi/100]$). Using $2|\sin(b^j h / 2)| \le b^j h$ for $j \le J$, retaining the exact central term at $j = J + 1$, and using $2|\sin(b^j h / 2)| \le 2$ for $j \ge J + 2$ yields (with $\sum_{m=0}^\infty 10^{-m} = 10/9$ and $\sum_{m=2}^\infty 10^{-m} = 1/90$)
+\begin{equation}
+h^{-1/2} \sum_{j=0}^{N-1} 100^{-j/2}\,2|\sin(100^j h / 2)| \le \frac{10}{9}\,\sqrt{u} + \frac{1}{5}\,\frac{|\sin(50 u)|}{\sqrt{u}} + \frac{2}{90\sqrt{u}}.
+\tag{5.10}
+\end{equation}
+On $u \in [1/12, 1]$, replacing $|\sin(50 u)|$ by $1$ simplifies the right-hand side of (5.10) to $\frac{10}{9}\sqrt{u} + \frac{2}{9\sqrt{u}}$, which is convex in $\sqrt{u}$ with endpoint values $\frac{10}{9\sqrt{12}} + \frac{2\sqrt{12}}{9} \approx 1.09055$ and $4/3 \approx 1.33333$, both strictly below $C_0 = 923/600 \approx 1.53833$. On $u \in (1/100, 1/12]$, writing $v = 50 u \in (1/2, 25/6]$ converts the middle term to $\sqrt{2}\,|\sin v|/\sqrt{v}$ (whose global maximum over $v > 0$, attained at the unique root $v_* \approx 1.16556$ of $\tan v = 2v$, is $\approx 1.20384$), and elementary subdivision verifies that the sum $\frac{10}{9}\sqrt{u} + \sqrt{2}\,|\sin(50 u)|/\sqrt{50 u} + \frac{1}{45\sqrt{u}}$ attains its maximum $\approx 1.51909 < 923/600$ near $u \approx 0.0235$. With the uniform strict margin below $C_0 = 923/600$, the corresponding $\alpha$-weighted geometric estimate gives $f_{N, \alpha}(\gamma_1(t)) = W_{N, \alpha}(t) \in \mathcal{H}_{1, \alpha}$ for all $\alpha \in (1/2, 1/2 + \delta_1)$ (uniformly across every $N \ge 1$). By (1.8), since the integers $b^j = 100^j$ ($0 \le j < N$) are pairwise distinct,
+\begin{equation}
+\mathcal{A}(f_{N, \alpha}) = \frac{\pi}{C_0^2} \sum_{j=0}^{N-1} 100^{(1 - 2\alpha)j} = \frac{\pi}{C_0^2} \cdot \frac{1 - 100^{(1 - 2\alpha)N}}{1 - 100^{1 - 2\alpha}}.
+\tag{5.11}
+\end{equation}
+Letting $N \to \infty$ gives $\mathcal{A}_{\max}(1, \alpha) \ge \pi / (C_0^2 (1 - 100^{1 - 2\alpha}))$, and since $1 - 100^{1 - 2\alpha} = 1 - e^{-(2\alpha - 1)\ln 100} \le (2\alpha - 1)\ln 100$, we obtain for all $\alpha \in (1/2, 1/2 + \delta_1)$
+\begin{equation}
+(2\alpha - 1)\,\mathcal{A}_{\max}(1, \alpha) \ge \frac{\pi}{(923/600)^2 \ln 100} \approx 0.288273 > \frac{2}{7} \approx 0.285714,
+\tag{5.12}
+\end{equation}
+and multiplying by $r^{2\alpha} \to r$ as $\alpha \to (1/2)^+$ yields (1.16) on $(1/2, 1/2 + \delta)$ for every $r > 0$. Q.E.D.
+
+\end{proof}
+
+\subsection{Local unit \texorpdfstring{H\"older}{Holder} saturation and nowhere-smooth regularity (Proof of Theorem 1.7)}
+
+\begin{proof}[Proof of Theorem 1.7]
+We first prove (i) and then deduce (ii), (iii), and (iv) in a few lines. By the $r^{2\alpha}$ scaling bijection $T_{r, \alpha}$ of Section 2.3 (which maps nonempty open subsets of $S_r$ to nonempty open subsets of $S_1$, scales $d$ by $r$, and preserves $|f(x) - f(y)| / d(x, y)^\alpha$), it suffices to establish (i) for $r = 1$.
+
+Suppose for contradiction that $f \in \mathcal{H}_{1, \alpha}$ is a global maximizer, $U \subseteq S_1$ is open and nonempty, $\delta > 0$, $\kappa < 1$, and $|f(x) - f(y)| \le \kappa\,d(x, y)^\alpha$ for all $x, y \in U$ with $0 < d(x, y) < \delta$ (and trivially at $x = y$). Replacing $\kappa$ by $\max\{\kappa, 1/2\} \in [1/2, 1)$ keeps the hypothesis valid and provides the positive local H\"older slack $\mu = 1 - \kappa \in (0, 1/2]$. Choose an arc $\{\gamma_1(t) : t \in (c_0 - 2\ell, c_0 + 2\ell)\} \subseteq U$ with $0 < \ell \le \min\{\pi/8, \delta/4\}$, and define a $2\pi$-periodic $C^1$ cutoff $\chi : \mathbb{R} \to [0, 1]$ by setting, on $[c_0 - 2\ell, c_0 - 2\ell + 2\pi)$,
+\begin{equation}
+\chi(t) = \begin{cases}
+\cos^2\bigl(\pi(t - c_0)/(2\ell)\bigr) & \text{if } |t - c_0| \le \ell, \\
+0 & \text{otherwise}.
+\end{cases}
+\tag{5.13}
+\end{equation}
+Then $\chi$ is $2\pi$-periodic and $C^1$ with $0 \le \chi(t) \le 1$, $|\chi'(t)| \le M_1 = \pi / (2\ell)$, and positive $L^2$ energy
+\begin{equation}
+E_\chi = \int_0^{2\pi} \chi(t)^2\,dt = \int_{c_0 - \ell}^{c_0 + \ell} \cos^4\bigl(\pi(t - c_0)/(2\ell)\bigr)\,dt = \frac{3}{4}\,\ell > 0.
+\tag{5.14}
+\end{equation}
+For each integer frequency $m \ge 2$, define the $2\pi$-periodic $C^1$ localized oscillatory bump
+\begin{equation}
+W_m(t) = \varepsilon\,\chi(t)\,e^{imt}, \qquad
+W_m'(t) = \varepsilon\bigl(\chi'(t) + i m \chi(t)\bigr)e^{imt},
+\tag{5.15}
+\end{equation}
+with parameters
+\begin{equation}
+\varepsilon = \frac{\mu}{2(1 + M_1)}\,m^{-\alpha}, \qquad
+\sigma = 1 - \frac{2\varepsilon}{\ell^\alpha},
+\tag{5.16}
+\end{equation}
+choosing $m$ large enough that $m^{-1} \le \ell$ and $2\varepsilon / \ell^\alpha < 1/2$ (so $\sigma \in (1/2, 1)$).
+
+We verify that both perturbed curves $g_\pm(\gamma_1(t)) = \sigma F(t) \pm W_m(t)$ (where $F(t) = f(\gamma_1(t))$) satisfy the admissibility condition (2.2) for all $t \in \mathbb{R}$ and $h \in (0, \pi]$:
+
+1. \emph{Outside the bump support:} If $\chi(t) = \chi(t + h) = 0$, then $W_m(t) = W_m(t + h) = 0$ and $|\sigma(F(t + h) - F(t))| \le \sigma h^\alpha \le h^\alpha$.
+
+2. \emph{Macroscopic shift $h \in (\ell, \pi]$:} Using $|F(t + h) - F(t)| \le h^\alpha$, $|W_m(t + h) - W_m(t)| \le 2\varepsilon$, and $h^\alpha > \ell^\alpha$, we obtain
+\begin{equation}
+|\sigma(F(t + h) - F(t)) \pm (W_m(t + h) - W_m(t))| \le \sigma h^\alpha + 2\varepsilon \le h^\alpha - (1 - \sigma)\ell^\alpha + 2\varepsilon = h^\alpha.
+\tag{5.17}
+\end{equation}
+
+3. \emph{Short shift $h \in (0, \ell]$ meeting the support:} At least one of $t, t + h$ belongs to $(c_0 - \ell, c_0 + \ell) + 2\pi k$ for some $k \in \mathbb{Z}$. Since $0 < h \le \ell$, both $t - 2\pi k$ and $t + h - 2\pi k$ lie in $(c_0 - 2\ell, c_0 + 2\ell)$ (hence $\gamma_1(t), \gamma_1(t + h) \in U$), and $d(\gamma_1(t + h), \gamma_1(t)) = h \le \ell < \delta$. Therefore the assumed local $\kappa$-H\"older bound gives $\sigma|F(t + h) - F(t)| \le \kappa h^\alpha = (1 - \mu) h^\alpha$. Meanwhile, if $h \in (0, m^{-1}]$, then $|W_m'(s)| \le \varepsilon(M_1 + m) \le \varepsilon(1 + M_1) m$ gives $|W_m(t + h) - W_m(t)| \le \varepsilon(1 + M_1) m h = \frac{\mu}{2}(mh)^{1 - \alpha} h^\alpha \le \frac{\mu}{2} h^\alpha < \mu h^\alpha$; if $h \in (m^{-1}, \ell]$, then $|W_m(t + h) - W_m(t)| \le 2\varepsilon = \frac{\mu}{1 + M_1} m^{-\alpha} < \mu h^\alpha$. Adding to $(1 - \mu) h^\alpha$ yields $|\sigma(F(t + h) - F(t)) \pm (W_m(t + h) - W_m(t))| \le h^\alpha$.
+
+Hence $g_+, g_- \in \mathcal{H}_{1, \alpha}$. Because $\chi$ is real-valued, we have $\mathrm{Im}(\overline{W_m(t)}\,W_m'(t)) = m\varepsilon^2 \chi(t)^2$, and hence $\frac{1}{2} \int_0^{2\pi} \mathrm{Im}(\overline{W_m} W_m') = \frac{1}{2} E_\chi m\varepsilon^2$. By Corollary 2.3 (noting $\mathcal{A}(f) = \mathcal{A}_{\max}(1, \alpha) > 0$ by Theorem 1.4 and $1 - \sigma^2 < 4\varepsilon / \ell^\alpha$), there exists $g \in \{g_+, g_-\} \subset \mathcal{H}_{1, \alpha}$ satisfying
+\begin{equation}
+\mathcal{A}(g) - \mathcal{A}(f) \ge -(1 - \sigma^2)\mathcal{A}(f) + \frac{1}{2}\,E_\chi\,m\varepsilon^2
+> \varepsilon\left(\frac{\mu E_\chi}{4(1 + M_1)}\,m^{1 - \alpha} - \frac{4\mathcal{A}(f)}{\ell^\alpha}\right).
+\tag{5.18}
+\end{equation}
+Since $\mu > 0$, $E_\chi > 0$, and $1 - \alpha > 0$, taking $m$ sufficiently large yields $\mathcal{A}(g) > \mathcal{A}(f)$, contradicting global optimality of $f$ and proving (i).
+
+To deduce (ii), suppose $|f(x) - f(y)| \le C\,d(x, y)^\beta$ on a nonempty open $U \subseteq S_r$ with $\beta > \alpha$; setting $C_+ = \max\{C, 1\} > 0$ and $\delta = (2 C_+)^{-1/(\beta - \alpha)} > 0$, every $x, y \in U$ with $0 < d(x, y) < \delta$ satisfies $|f(x) - f(y)| \le C_+ d(x, y)^{\beta - \alpha} d(x, y)^\alpha \le \frac{1}{2} d(x, y)^\alpha$, contradicting (i) with $\kappa = 1/2$. Clause (iii) is the special case $\beta = 1 > \alpha$ of (ii). Finally, if $t \mapsto f(\gamma_r(t))$ agreed with a $C^1$ map $g$ on a nonempty open interval $(a, b)$, pick a compact subinterval $[a', b'] \subset (a, b)$ of length $0 < b' - a' < \pi$; then $M' = \max_{[a', b']} |g'|$ gives $|f(\gamma_r(s)) - f(\gamma_r(t))| \le M'|s - t| = (M'/r)\,d(\gamma_r(s), \gamma_r(t))$ on the nonempty open arc $U = \{\gamma_r(t) : t \in (a', b')\} \subseteq S_r$, contradicting (iii). Q.E.D.
+
+\end{proof}
+
+\subsection{Sharp planar Bieberbach isodiametric inequality (Proof of Theorem 1.8)}
+
+\begin{proof}[Proof of Theorem 1.8]
+If $E = \emptyset$, then $|E| = 0 \le \frac{\pi}{4} D^2$. If $E \ne \emptyset$ and $D = 0$, then $E = \{z_0\}$ is a singleton and $|E| = 0$. Assume $E \ne \emptyset$ and $D > 0$. The closure $K = \overline{E}$ is nonempty, closed, and bounded (contained in $\overline{B}(z_0, D)$ for any $z_0 \in E$), hence compact and Borel measurable; by continuity of the Euclidean norm it still obeys $|z_1 - z_2| \le D$ for all $z_1, z_2 \in K$, and by monotonicity of outer measure $|E| \le |K|$.
+
+Apply two orthogonal Steiner symmetrizations to $K$ (Bieberbach \cite{Bie15}). First, for each $x \in \mathbb{R}$, let $K_x = \{y \in \mathbb{R} : (x, y) \in K\}$ have one-dimensional Lebesgue measure $\ell_1(x) = |K_x|_1$, and define the vertical symmetrization
+\begin{equation}
+K_1 = \bigl\{(x, y) \in \mathbb{R}^2 : K_x \ne \emptyset \text{ and } |y| \le \ell_1(x)/2\bigr\}.
+\tag{5.19}
+\end{equation}
+Since $K$ is compact, its projection $\{x : K_x \ne \emptyset\}$ is compact and $\ell_1$ is measurable by Tonelli's theorem, so $K_1$ is measurable with $|K_1| = \int_{\{x : K_x \ne \emptyset\}} \ell_1(x)\,dx = |K|$. Moreover, $K_1$ is invariant under $(x, y) \mapsto (x, -y)$ and satisfies $\mathrm{diam}(K_1) \le D$: for any $(x_1, y_1), (x_2, y_2) \in K_1$, the nonempty compact fibers $K_{x_i}$ attain $a_i = \min K_{x_i}$ and $b_i = \max K_{x_i}$ with $\ell_1(x_i) \le b_i - a_i$, whence
+\begin{equation}
+|y_1 - y_2| \le |y_1| + |y_2| \le \tfrac{1}{2}\bigl((b_1 - a_1) + (b_2 - a_2)\bigr) = \tfrac{1}{2}\bigl((b_1 - a_2) + (b_2 - a_1)\bigr) \le \max\{|b_1 - a_2|, |b_2 - a_1|\},
+\tag{5.20}
+\end{equation}
+giving $(x_1 - x_2)^2 + (y_1 - y_2)^2 \le D^2$ from the corresponding pair in $K$. Second, for each $y \in \mathbb{R}$, let $(K_1)^y = \{x \in \mathbb{R} : (x, y) \in K_1\}$ have one-dimensional measure $\ell_2(y) = |(K_1)^y|_1$, and define the horizontal symmetrization
+\begin{equation}
+K_2 = \bigl\{(x, y) \in \mathbb{R}^2 : (K_1)^y \ne \emptyset \text{ and } |x| \le \ell_2(y)/2\bigr\}.
+\tag{5.21}
+\end{equation}
+Again Tonelli's theorem yields $|K_2| = |K_1| = |K|$ (using the measurable subset where $\ell_2(y) > 0$, since the fiber $|x| = 0$ over $\{\ell_2(y) = 0\}$ lies in the vertical axis and has planar measure zero). Because $(K_1)^{-y} = (K_1)^y$, we have $\ell_2(-y) = \ell_2(y)$, so $z = (x, y) \in K_2$ implies $-z = (-x, -y) \in K_2$. For any $(x_1, y_1), (x_2, y_2) \in K_2$ and any $\varepsilon > 0$, writing $\alpha_i = \inf (K_1)^{y_i}$ and $\beta_i = \sup (K_1)^{y_i}$ gives $\ell_2(y_i) \le \beta_i - \alpha_i$, and picking $p_i, q_i \in (K_1)^{y_i}$ with $\beta_i - \alpha_i \le q_i - p_i + \varepsilon$ yields $|x_1 - x_2| \le \max\{|q_1 - p_2|, |q_2 - p_1|\} + \varepsilon$, so sending $\varepsilon \to 0^+$ proves $\mathrm{diam}(K_2) \le D$. Consequently, every $z \in K_2$ satisfies $2|z| = |z - (-z)| \le D$, placing $K_2 \subseteq \overline{B}(0, D/2)$ and giving $|E| \le |K| = |K_2| \le \pi(D/2)^2 = \frac{\pi}{4} D^2$. Q.E.D.
+
+\end{proof}
+
+\subsection{Bounded winding and forced positive high-multiplicity winding (Proof of Theorem 1.9)}
+
+\begin{proof}[Proof of Theorem 1.9]
+(i) Let $r > 0$, $\alpha \in (1/2, 1)$, $M \ge 0$ be an integer, and $f \in \mathcal{H}_{r, \alpha}$ satisfy $|w_f(z)| \le M$ almost everywhere. By Theorem 1.1(i), $w_f$ and $|w_f|$ are integrable and $|\mathcal{A}(f)| \le \mathcal{A}_+(f)$. Let $\Omega_f = \{z \in \mathbb{R}^2 : w_f(z) \ne 0\}$. By Lemma 2.1(iii), $|z_1 - z_2| \le (\pi r)^\alpha$ for all $z_1, z_2 \in \Omega_f$, so Theorem 1.8 (with $D = (\pi r)^\alpha \ge 0$) gives $|\Omega_f| \le \frac{\pi}{4}(\pi r)^{2\alpha}$ (and $\Omega_f$ is null-measurable since $w_f \in L^1(\mathbb{R}^2)$). Hence
+\begin{equation}
+|\mathcal{A}(f)| \le \mathcal{A}_+(f) = \int_{\Omega_f} |w_f(z)|\,dz \le M\,|\Omega_f| \le M\,\frac{\pi}{4}\,(\pi r)^{2\alpha}.
+\tag{5.22}
+\end{equation}
+
+(ii) Let $M \ge 0$ be any integer. By Theorem 1.6(iii) at $r = 1$, there exists $\delta_0 > 0$ such that $\mathcal{A}_{\max}(1, \alpha) > \frac{2}{7(2\alpha - 1)}$ for all $\alpha \in (1/2, 1/2 + \delta_0)$. Define
+\begin{equation}
+\alpha_M = \min\left\{\frac{3}{4},\;\frac{1}{2} + \delta_0,\;\frac{1}{2} + \frac{4}{7(M + 1)\pi^3}\right\} \in \left(\frac{1}{2}, 1\right).
+\tag{5.23}
+\end{equation}
+Fix any $\alpha \in (1/2, \alpha_M)$, any $r > 0$, and any global maximizer $f \in \mathcal{H}_{r, \alpha}$. By Theorem 1.1(ii), $\mathcal{A}(f) = \mathcal{A}_{\max}(r, \alpha) = r^{2\alpha}\mathcal{A}_{\max}(1, \alpha)$, and since $\pi^{2\alpha} < \pi^2$ we have
+\begin{equation}
+M\,\frac{\pi}{4}\,(\pi r)^{2\alpha} \le M\,\frac{\pi^3}{4}\,r^{2\alpha} < (M + 1)\,\frac{\pi^3}{4}\,r^{2\alpha} \le \frac{2}{7(2\alpha - 1)}\,r^{2\alpha} < \mathcal{A}(f).
+\tag{5.24}
+\end{equation}
+Suppose for contradiction that the set $P_M = \{z \in \mathbb{R}^2 : w_f(z) > M\}$ had Lebesgue measure zero. Then $w_f(z) \le M$ almost everywhere, and letting $\Omega_f^+ = \{z \in \mathbb{R}^2 : w_f(z) > 0\} \subseteq \Omega_f$, we have $|\Omega_f^+| \le |\Omega_f| \le \frac{\pi}{4}(\pi r)^{2\alpha}$ by Lemma 2.1(iii) and Theorem 1.8, together with $w_f(z) \le M\,\mathbf{1}_{\Omega_f^+}(z)$ almost everywhere (since $w_f(z) \le 0 = M\,\mathbf{1}_{\Omega_f^+}(z)$ outside $\Omega_f^+$). Integrating this pointwise almost-everywhere bound yields $\mathcal{A}(f) = \int_{\mathbb{R}^2} w_f(z)\,dz \le M\,|\Omega_f^+| \le M\,\frac{\pi}{4}(\pi r)^{2\alpha}$, contradicting (5.24). Therefore $|\{z \in \mathbb{R}^2 : w_f(z) > M\}| > 0$. Setting $M = 1$ shows in particular that $|\{z \in \mathbb{R}^2 : w_f(z) \ge 2\}| > 0$ (indeed the explicit threshold $(2/7)/(2\alpha - 1) > (\pi/4)\pi^{2\alpha}$ holds whenever $\alpha \in (1/2, 0.55]$ provided the Weierstrass bound applies), so no global maximizer on $(1/2, \alpha_1)$ can be a simple closed curve. Q.E.D.
+
+\end{proof}
+
+\section{Circular Optimality and Rigidity for Polar Star-Shaped Curves}
+
+\subsection{Polar enclosed-area identity}
+
+Let $r > 0$, $\alpha \in (1/2, 1)$, and $f \in \mathcal{S}_{r, \alpha}$, so $f(\gamma_r(t)) = c + \rho(t)\,(\cos(t + \varphi_0), \sin(t + \varphi_0))$ with $\rho : \mathbb{R} \to [0, \infty)$ continuous and $2\pi$-periodic. Consider the open star domain
+\begin{equation}
+U = \bigl\{z \in \mathbb{R}^2 \setminus \{c\} : |z - c| < \rho(\mathrm{arg}(z - c) - \varphi_0)\bigr\}.
+\tag{6.1}
+\end{equation}
+For every $z \in U$, writing $z - c = |z - c|\,e^{i(\theta + \varphi_0)}$ with $|z - c| < \rho(\theta)$ and setting $R_0 = \max_{[0, 2\pi]} \rho + 1 > 0$, the homotopy
+\begin{equation}
+H(s, t) = \bigl((1 - s)\rho(t) + s R_0\bigr)e^{i(t + \varphi_0)} - (1 - s)(z - c), \qquad (s, t) \in [0, 1] \times [0, 2\pi],
+\tag{6.2}
+\end{equation}
+never vanishes: if $H(s, t) = 0$, then $s < 1$, taking norms yields $(1 - s)\rho(t) + s R_0 = (1 - s)|z - c| > 0$, dividing out gives $e^{i(t + \varphi_0)} = e^{i(\theta + \varphi_0)}$ and hence $\rho(t) = \rho(\theta)$ by $2\pi$-periodicity, forcing $(1 - s)\rho(\theta) + s R_0 = (1 - s)|z - c| < (1 - s)\rho(\theta)$, a contradiction. By homotopy invariance, $w_f(z) = \mathrm{Ind}(H(0, \cdot)) = \mathrm{Ind}(H(1, \cdot)) = 1$ on $U$. Conversely, for every $z \in \mathbb{R}^2 \setminus \{c\}$ with $|z - c| > \rho(\mathrm{arg}(z - c) - \varphi_0)$, the loop $t \mapsto f(\gamma_r(t)) - z$ omits the closed outward ray $\{s(-(z - c)) : s \le 0\}$, giving $w_f(z) = 0$. Every remaining point satisfies $z = c$ or $|z - c| = \rho(\mathrm{arg}(z - c) - \varphi_0)$ and therefore lies in $\{c\} \cup f(S_r)$, which has Lebesgue measure zero by Lemma 2.1(ii). Integrating in polar coordinates $(s, \theta) \in (0, \infty) \times (-\pi, \pi)$ centered at $c$ and invoking $2\pi$-periodicity of $\rho$ gives
+\begin{equation}
+\mathcal{A}(f) = |U| = \int_{-\pi}^\pi \left(\int_0^{\rho(\theta - \varphi_0)} s\,ds\right) d\theta = \frac{1}{2} \int_0^{2\pi} \rho(t)^2\,dt.
+\tag{6.3}
+\end{equation}
+
+\subsection{Star-shaped inequality and rigidity (Proof of Theorem 1.10)}
+
+\begin{proof}[Proof of Theorem 1.10]
+Let $r > 0$, $\alpha \in [\pi/4, 1)$, and $f \in \mathcal{S}_{r, \alpha}$ with center $c$, phase $\varphi_0$, and continuous nonnegative $2\pi$-periodic radius $\rho$. Rescaling via $\tilde{\rho}(t) = r^{-\alpha} \rho(t)$ reduces to $r = 1$. Let $\theta_* = \theta_*(\alpha) \in (0, \pi)$ and $R_* = R_*(\alpha) = \theta_*^\alpha / (2\sin(\theta_*/2))$ be given by Theorem 1.2(i). Since $\alpha \mapsto \theta_*(\alpha)$ is strictly decreasing on $(1/2, 1)$ and $\theta_*(\pi/4) = \pi/2$ (Section 3.2), we have $\theta_* \in (0, \pi/2]$ for all $\alpha \in [\pi/4, 1)$ and $\theta_* \in (0, \pi/2)$ for all $\alpha \in (\pi/4, 1)$, so $\cos\theta_* \ge 0$ on $[\pi/4, 1)$ and $\cos\theta_* > 0$ on $(\pi/4, 1)$.
+
+For every $t \in \mathbb{R}$, expanding $|f(\gamma_1(t + \theta_*)) - f(\gamma_1(t))|^2 \le \theta_*^{2\alpha}$ from (2.2) gives
+\begin{equation}
+\begin{aligned}
+(1 - \cos\theta_*)\bigl(\rho(t)^2 + \rho(t + \theta_*)^2\bigr) + \cos\theta_*\,\bigl(\rho(t) - \rho(t + \theta_*)\bigr)^2 & \\
+  = \rho(t)^2 + \rho(t + \theta_*)^2 - 2\rho(t)\rho(t + \theta_*)\cos\theta_* &\le \theta_*^{2\alpha}.
+\end{aligned}
+\tag{6.4}
+\end{equation}
+Define the continuous nonnegative defect
+\begin{equation}
+\Delta(t) = \theta_*^{2\alpha} - (1 - \cos\theta_*)\bigl(\rho(t)^2 + \rho(t + \theta_*)^2\bigr) \ge \cos\theta_*\,\bigl(\rho(t) - \rho(t + \theta_*)\bigr)^2 \ge 0.
+\tag{6.5}
+\end{equation}
+Integrating $\Delta(t) \ge 0$ over $t \in [0, 2\pi]$, using $\int_0^{2\pi} \rho(t + \theta_*)^2\,dt = \int_0^{2\pi} \rho(t)^2\,dt$ and $1 - \cos\theta_* = 2\sin^2(\theta_*/2)$, and applying (6.3) yields
+\begin{equation}
+4\sin^2(\theta_*/2) \int_0^{2\pi} \rho(t)^2\,dt \le 2\pi\,\theta_*^{2\alpha}, \qquad
+\mathcal{A}(f) = \frac{1}{2} \int_0^{2\pi} \rho(t)^2\,dt \le \pi\,\frac{\theta_*^{2\alpha}}{4\sin^2(\theta_*/2)} = \pi R_*^2,
+\tag{6.6}
+\end{equation}
+establishing (1.21).
+
+Now assume $\alpha \in (\pi/4, 1)$, so $\cos\theta_* > 0$. If $f$ is a positively oriented constant-speed circle of radius $R_*$, then $\mathcal{A}(f) = \pi R_*^2$ by Theorem 1.2(ii). Conversely, suppose $\mathcal{A}(f) = \pi R_*^2$. Then $\int_0^{2\pi} \Delta(t)\,dt = 0$; since $\Delta$ is continuous and nonnegative on $\mathbb{R}$, we have $\Delta(t) = 0$ for every $t \in \mathbb{R}$. By (6.5) and $\cos\theta_* > 0$, this forces $\rho(t) = \rho(t + \theta_*)$ for every $t \in \mathbb{R}$, and substituting back into $\Delta(t) = 0$ gives $2(1 - \cos\theta_*)\rho(t)^2 = 4\sin^2(\theta_*/2)\rho(t)^2 = \theta_*^{2\alpha}$, whence $\rho(t) = R_*$ for all $t \in \mathbb{R}$ (as $\rho(t) \ge 0$ and $R_* > 0$). Thus $f(\gamma_1(t)) = c + R_*(\cos(t + \varphi_0), \sin(t + \varphi_0))$ is a positively oriented constant-speed circle of radius $R_*$ centered at $c$. Q.E.D.
+
+\end{proof}
+
+\begin{remark}
+For $\alpha \in (1/2, \pi/4)$, the critical angle shifts into $(\pi/2, \pi)$ where $\cos\theta_*(\alpha) < 0$, so the quadratic defect term $\cos\theta_*(\rho(t) - \rho(t + \theta_*))^2$ in (6.4) becomes nonpositive and the single-shift argument of (6.5)--(6.6) no longer applies directly (although at isolated exponents such as $\alpha = \pi / (3\sqrt{3}) \approx 0.604600$, where $\theta_*(\alpha) = 2\pi/3$ and $\cos\theta_*(\alpha) = -1/2$, one still recovers $\mathcal{A}(f) \le \pi r^{2\alpha} R_*(\alpha)^2$ by averaging the elementary inequality $x^2 + y^2 + z^2 \le \max\{x^2 + y^2 + xy,\,y^2 + z^2 + yz,\,z^2 + x^2 + zx\}$ for $x, y, z \ge 0$ over three-point orbits $(t, t + 2\pi/3, t + 4\pi/3)$, since reordering $x \ge y \ge z \ge 0$ gives $z^2 \le xy$). Determining whether circular optimality inside the polar star-shaped class $\mathcal{S}_{r, \alpha}$ persists across the entire sub-threshold interval $(1/2, \pi/4)$, sharpening the critical blow-up constant $\lim_{\alpha \to (1/2)^+} (2\alpha - 1)\mathcal{A}_{\max}(1, \alpha) \in (2/7, 1]$, and characterizing the maximal area among simple closed (Jordan) curves in $\mathcal{H}_{r, \alpha}$ are natural problems for further investigation.
+\end{remark}
+
+\section{Lean 4 Formalization}
+
+All definitions and theorems of this paper have been formalized from first principles in
+Lean~4 (\texttt{leanprover/lean4:v4.35.0-rc2}) against Mathlib (\texttt{v4.35.0-rc2}) in the
+single self-contained module \texttt{Mathoverflow310957.lean} (7,811 lines, 4 public Mathlib
+imports, 18 public definitions, 10 exported theorems, and 231 private helper declarations in the
+namespace \texttt{Mathoverflow310957}). The four Mathlib imports provide Fourier analysis on the
+additive circle, unoriented Euclidean angles, Lebesgue measure and ball volumes in Euclidean space,
+and Arzel\`a--Ascoli compactness for bounded continuous maps, imported from four standard
+modules of \texttt{Mathlib}: \texttt{AddCircle} (in \texttt{Analysis.Fourier}),
+\texttt{Unoriented.Basic} (in the folder \texttt{Geometry.Euclidean.Angle}),
+\texttt{VolumeOfBalls} (in \texttt{MeasureTheory.Measure.Lebesgue}), and
+\texttt{ArzelaAscoli} (in \texttt{Topology.ContinuousMap.Bounded}).
+
+Every exported theorem compiles with zero warnings under \texttt{-DwarningAsError=true} and the
+standard Mathlib linter set at the default 200,000-heartbeat budget, contains no \texttt{sorry},
+\texttt{axiom}, \texttt{native\_decide}, or \texttt{set\_option} directives, passes verification
+against the standalone interface \texttt{Challenge.lean} via the Lean~4 \texttt{comparator}, and
+depends solely on the standard axioms \leandecl{propext}, \leandecl{Classical.choice}, and
+\leandecl{Quot.sound}. Tables~\ref{tab:defs} and~\ref{tab:thms} list all public definitions and
+exported theorems with their line numbers in \texttt{Mathoverflow310957.lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Public definitions in \texttt{Mathoverflow310957.lean}.}
+\label{tab:defs}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Declaration & Line & Mathematical meaning \\
+\midrule
+\leandecl{planeVec} & \texttt{\#L20} & Euclidean vector $(x, y) \in \mathbb{R}^2$ \\
+\leandecl{circleOfRadius} & \texttt{\#L24} & Circle $S_r = \{x \in \mathbb{R}^2 : \|x\| = r\}$ \\
+\leandecl{circlePathDist} & \texttt{\#L29} & Geodesic path distance $d(x, y) = r\,\theta(x, y)$ on $S_r$ \\
+\leandecl{IsHolderCurve} & \texttt{\#L34} & Admissibility condition $\|f(x) - f(y)\| \le d(x, y)^\alpha$ \\
+\leandecl{IsAngularLift} & \texttt{\#L39} & Continuous angular lift $\varphi : [0, 2\pi] \to \mathbb{R}$ around $z$ \\
+\leandecl{HasWindingNumber} & \texttt{\#L47} & Topological winding-number relation $\varphi(2\pi) - \varphi(0) = 2\pi k$ \\
+\leandecl{windingNumber} & \texttt{\#L54} & Winding number $w_f(z) \in \mathbb{Z}$ ($0$ on $f(S_r)$) \\
+\leandecl{enclosedArea} & \texttt{\#L62} & Signed enclosed area $\mathcal{A}_r(f) = \int_{\mathbb{R}^2} w_f(z)\,dz$ \\
+\leandecl{unsignedEnclosedArea} & \texttt{\#L68} & Unsigned enclosed area $\int_{\mathbb{R}^2} |w_f(z)|\,dz$ \\
+\leandecl{MapsOntoCircle} & \texttt{\#L73} & Surjective circular-image predicate $f(S_r) = \{p : \|p - c\| = R\}$, $R > 0$ \\
+\leandecl{MapsIntoCircle} & \texttt{\#L80} & Circular-containment predicate $f(S_r) \subseteq \{p : \|p - c\| = R\}$, $R \ge 0$ \\
+\leandecl{IsUniformCircleParam} & \texttt{\#L87} & Unit-winding constant-speed circle parameterization \\
+\leandecl{IsPolarStarShaped} & \texttt{\#L95} & Continuous $2\pi$-periodic polar star-shaped loop $c + \rho(t) e^{i(t+\varphi_0)}$ \\
+\leandecl{loopFourierCoeff} & \texttt{\#L105} & Complex Fourier coefficient $\widehat{f}(k)$ ($k \in \mathbb{Z}$) \\
+\leandecl{optimalCircleRadius} & \texttt{\#L117} & Optimal unit-scale circular radius $R_*(\alpha)$ \\
+\leandecl{sincSqConst} & \texttt{\#L121} & Constant $I_0 = \int_0^{\pi/2} ((\sin u)/u)^2\,du$ \\
+\leandecl{maxEnclosedArea} & \texttt{\#L125} & Extremal enclosed area $\mathcal{A}_{\max}(r, \alpha) = \sup_{f \in \mathcal{H}_{r,\alpha}} \mathcal{A}_r(f)$ \\
+\leandecl{IsHolderMaximizer} & \texttt{\#L130} & Global maximizer predicate in $\mathcal{H}_{r, \alpha}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exported theorems in \texttt{Mathoverflow310957.lean}.}
+\label{tab:thms}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Theorem & Line & Result \\
+\midrule
+\leandecl{holder\_loop\_well\_posed\_and\_parseval\_green} & \texttt{\#L4566} & Parseval--Green identity and scaling (Thm.~1.1) \\
+\leandecl{holder\_circle\_subproblem} & \texttt{\#L5188} & Circular optimum and rigidity (Thm.~1.2) \\
+\leandecl{optimal\_circle\_area\_unimodal} & \texttt{\#L5290} & Strict unimodality and $\alpha_0$ peak (Thm.~1.3) \\
+\leandecl{holder\_circle\_never\_optimal} & \texttt{\#L5559} & Circles never optimal on $(1/2, 1)$ (Thm.~1.4) \\
+\leandecl{holder\_isoperimetric\_circle\_disproof} & \texttt{\#L5575} & Circle-maximizer disproof (Thm.~1.5) \\
+\leandecl{holder\_isoperimetric\_bounds\_and\_attainment} & \texttt{\#L7053} & Spectral cap, attainment, asymptotics (Thm.~1.6) \\
+\leandecl{holder\_maximizer\_nowhere\_smooth} & \texttt{\#L7528} & Nowhere-smooth maximizers (Thm.~1.7) \\
+\leandecl{planar\_isodiametric\_bieberbach} & \texttt{\#L7641} & Planar Bieberbach bound (Thm.~1.8) \\
+\leandecl{holder\_bounded\_winding\_and\_self\_intersection} & \texttt{\#L7739} & Bounded/high winding law (Thm.~1.9) \\
+\leandecl{holder\_star\_shaped\_rigidity} & \texttt{\#L7800} & Star-shaped optimality on $[\pi/4, 1)$ (Thm.~1.10) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BP71}
+T.~F. Banchoff and W.~F. Pohl,
+A generalization of the isoperimetric inequality,
+\emph{J. Differential Geom.} \textbf{6} (1971), no.~2, 175--192.
+\url{https://doi.org/10.4310/jdg/1214430403}
+
+\bibitem{Bie15}
+L. Bieberbach,
+\"Uber eine Extremaleigenschaft des Kreises,
+\emph{Jahresber. Dtsch. Math.-Ver.} \textbf{24} (1915), 247--250.
+\url{https://eudml.org/doc/145444}
+
+\bibitem{BNQ14}
+H. Boedihardjo, H. Ni, and Z. Qian,
+Uniqueness of signature for simple curves,
+\emph{J. Funct. Anal.} \textbf{267} (2014), no.~6, 1778--1806.
+\url{https://doi.org/10.1016/j.jfa.2014.06.006}
+
+\bibitem{BN11}
+H. Brezis and H.-M. Nguyen,
+The Jacobian determinant revisited,
+\emph{Invent. Math.} \textbf{185} (2011), no.~1, 17--54.
+\url{https://doi.org/10.1007/s00222-010-0300-9}
+
+\bibitem{FV10}
+P.~K. Friz and N.~B. Victoir,
+\emph{Multidimensional Stochastic Processes as Rough Paths: Theory and Applications},
+Cambridge Stud. Adv. Math., vol.~120, Cambridge Univ. Press, Cambridge, 2010.
+\url{https://doi.org/10.1017/CBO9780511845079}
+
+\bibitem{Gal18}
+G. Galvin,
+An elementary proof of an isoperimetric inequality for paths with finite $p$-variation,
+\emph{Real Anal. Exchange} \textbf{43} (2018), no.~1, 67--76.
+\url{https://doi.org/10.14321/realanalexch.43.1.0067}
+
+\bibitem{HN92}
+J. Harrison and A. Norton,
+The Gauss--Green theorem for fractal boundaries,
+\emph{Duke Math. J.} \textbf{67} (1992), no.~3, 575--588.
+\url{https://doi.org/10.1215/S0012-7094-92-06724-X}
+
+\bibitem{Hur02}
+A. Hurwitz,
+Sur quelques applications g\'eom\'etriques des s\'eries de Fourier,
+\emph{Ann. Sci. \'Ec. Norm. Sup\'er. (3)} \textbf{19} (1902), 357--408.
+\url{https://doi.org/10.24033/asens.514}
+
+\bibitem{LCL07}
+T.~J. Lyons, M.~J. Caruana, and T. L\'evy,
+\emph{Differential Equations Driven by Rough Paths},
+Lecture Notes in Math., vol.~1908, Springer, Berlin, 2007.
+\url{https://doi.org/10.1007/978-3-540-71285-5}
+
+\bibitem{mdr18}
+mdr,
+H\"older isoperimetric problem,
+MathOverflow question 310957, September 19, 2018.
+\url{https://mathoverflow.net/questions/310957}
+
+\bibitem{You36}
+L.~C. Young,
+An inequality of the H\"older type, connected with Stieltjes integration,
+\emph{Acta Math.} \textbf{67} (1936), 251--282.
+\url{https://doi.org/10.1007/BF02401743}
+
+\bibitem{Zue11}
+R. Z\"ust,
+Integration of H\"older forms and currents in snowflake spaces,
+\emph{Calc. Var. Partial Differential Equations} \textbf{40} (2011), no.~1--2, 99--124.
+\url{https://doi.org/10.1007/s00526-010-0335-1}
+
+\bibitem{Zue19}
+R. Z\"ust,
+Functions of bounded fractional variation and fractal currents,
+\emph{Geom. Funct. Anal.} \textbf{29} (2019), no.~4, 1235--1294.
+\url{https://doi.org/10.1007/s00039-019-00503-6}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow310957.holder_loop_well_posed_and_parseval_green",
+    "Mathoverflow310957.holder_circle_subproblem",
+    "Mathoverflow310957.optimal_circle_area_unimodal",
+    "Mathoverflow310957.holder_circle_never_optimal",
+    "Mathoverflow310957.holder_isoperimetric_circle_disproof",
+    "Mathoverflow310957.holder_isoperimetric_bounds_and_attainment",
+    "Mathoverflow310957.holder_maximizer_nowhere_smooth",
+    "Mathoverflow310957.planar_isodiametric_bieberbach",
+    "Mathoverflow310957.holder_bounded_winding_and_self_intersection",
+    "Mathoverflow310957.holder_star_shaped_rigidity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
