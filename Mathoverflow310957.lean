@@ -687,7 +687,7 @@ private lemma holder_range_volume_zero {r α : ℝ} (hr : 0 < r) (hα : 1 / 2 < 
         calc ENNReal.ofReal (Real.pi * (Real.pi * r) ^ (2 * α) * (N : ℝ) ^ (1 - 2 * α))
             ≤ ENNReal.ofReal (ε.toReal) := ENNReal.ofReal_le_ofReal (by
               exact hlt.le)
-          _ ≤ ε := ENNReal.ofReal_toReal_le
+          _ ≤ ε := ENNReal.ofReal_coe_nnreal.le
 
 private lemma ae_notMem {α : Type*} [MeasurableSpace α] {μ : MeasureTheory.Measure α}
     {s : Set α} (hs : μ s = 0) : ∀ᵐ x ∂μ, x ∉ s :=

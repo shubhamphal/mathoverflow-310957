@@ -6,6 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 
 namespace Mathoverflow310957
 
